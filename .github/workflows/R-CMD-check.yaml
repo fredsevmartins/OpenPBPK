@@ -49,7 +49,7 @@ jobs:
           R CMD INSTALL --library="$RUNNER_TEMP/distribution-library" OpenPBPK_0.2.0.tar.gz
           Rscript -e '.libPaths(c(file.path(Sys.getenv("RUNNER_TEMP"),"distribution-library"),.libPaths())); stopifnot(as.character(packageVersion("OpenPBPK"))=="0.2.0"); b<-OpenPBPK::openpbpk_benchmark(); stopifnot(nrow(b$metrics)==2)'
   clean-restore:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RENV_CONFIG_CACHE_ENABLED: "FALSE"
     steps:
@@ -61,7 +61,7 @@ jobs:
       - name: Native dependencies for pinned source packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libpng-dev libtiff-dev libjpeg-dev libtbb-dev
+          sudo apt-get install -y build-essential gfortran libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libpng-dev libtiff-dev libjpeg-dev libtbb-dev
       - name: Restore pinned environment in an empty library
         run: |
           Rscript -e 'install.packages("renv",repos="https://cloud.r-project.org"); renv::restore(library=file.path(Sys.getenv("RUNNER_TEMP"),"restored-library"),lockfile="renv.lock",prompt=FALSE)'

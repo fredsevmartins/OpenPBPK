@@ -1,0 +1,8 @@
+{
+  "commit": "e867856a313aec5fb2cf483c7cc4e1fbcb11e571",
+  "run_id": 43814496722,
+  "url": "https://github.com/fredsevmartins/OpenPBPK/actions/runs/43814496722",
+  "conclusion": "failure",
+  "test_steps_started": false,
+  "reason": "GitHub account-level runner restriction prevented jobs from starting; see run annotations. No cross-platform test outcome is available."
+}

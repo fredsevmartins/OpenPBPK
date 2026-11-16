@@ -1,3 +1,7 @@
+The 0.2 pinned environment has been restored and verified in a fresh local library, with all 106 versions checked using R version semantics (hyphenated patch versions are normalized by package_version). OpenPBPK installation, model compilation and the observed benchmark passed there. Local cache reuse is recorded in the log and is distinguished from the configured cache-free hosted restore, which was prevented from starting by a GitHub account-level runner restriction.
+
+Linux source installations should include the R development toolchain (`r-base-dev`, `build-essential`, `gfortran`), with BLAS/LAPACK development linkage. The cache-free CI job installs its native prerequisites explicitly on Ubuntu 24.04 with R 4.5.0. The isolated local workspace needed its own Fortran/linker setup before source restoration; those machine-specific paths are not package requirements or committed dependencies.
+
 # Dependency update — 0.2.0
 
 `sensitivity` 1.31.0 (GPL-2) and its native/transitive dependencies are now installed and executed. Sobol analysis uses `sensitivity::sobolSalt(model, X1, X2, scheme="A", nboot=...)`; first/total estimates and bootstrap tables are preserved. The current source-built RcppParallel is 5.1.11-1. The 0.2 lockfile records the expanded environment; dependency audit tables and restoration logs accompany validation evidence. `units` remains optional and unused: the engine enforces a documented fixed-unit convention and records per-variable units.

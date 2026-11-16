@@ -1,3 +1,5 @@
+Fresh-library update: all 106 pinned package versions were verified locally; package installation, model compilation, the published benchmark and the complete 244-assertion suite passed in the restored environment. See evidence/restore-0.2.txt, evidence/restored-library-0.2.txt and evidence/restored-tests-0.2.txt. Hosted jobs were prevented from starting by an account-level runner restriction; evidence/hosted-ci-0.2.json records the attempt.
+
 # Verification update — 0.2.0
 
 The current suite has 244 passing assertions with no failures, warnings or skips, thirty original and five extended examples. See `evidence/tests-and-examples-0.2.txt`. Both kernels now have independent deSolve references (whole-body uses a separately assembled directed network). ODE exposure integrals remove sampled-AUC bias; PKNCA diagnostics retain output-grid convergence evidence. Tests exercise per-parameter evidence preservation, inactive parameters, correlated population draws, nested uncertainty, Sobol estimators and the observed Theoph case.

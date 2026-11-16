@@ -15,7 +15,7 @@ openpbpk_plot(result)
 openpbpk_validate(result)
 ```
 
-Install optional workflow packages with `install.packages(c("PKNCA", "deSolve", "lhs", "rmarkdown", "knitr", "testthat", "renv"))`. Model compilation requires a working C++ toolchain (Rtools on Windows, command-line tools on macOS, g++/make on Linux). Reports need Pandoc; PDF additionally needs LaTeX. No compiled model binaries are shipped.
+Install optional workflow packages with `install.packages(c("PKNCA", "deSolve", "lhs", "sensitivity", "rmarkdown", "knitr", "testthat", "renv"))`. Model compilation requires a working C++ toolchain (Rtools on Windows, command-line tools on macOS, r-base-dev, build-essential and gfortran on Linux). Reports need Pandoc; PDF additionally needs LaTeX. No compiled model binaries are shipped.
 
 ## Version 0.2 improvements
 
