@@ -1,3 +1,5 @@
+Historical 0.1.0 phase record. For the executed 0.2.0 improvements see [the update](improvements-0.2.md) and [release status](release-checklist.md).
+
 # Implementation phase record
 
 ## Phase 0 — Inspection and dependencies

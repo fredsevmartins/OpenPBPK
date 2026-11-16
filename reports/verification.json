@@ -7,7 +7,9 @@
     "n": 1,
     "infusion": 0,
     "end": 48,
-    "delta": 0.1
+    "delta": 0.1,
+    "times": {},
+    "dense": true
   },
   "solver": {
     "rtol": 1e-08,
@@ -50,5 +52,284 @@
     "solubility": null,
     "provenance": "All values assumed illustrative; not measured or validated"
   },
+  "parameter_provenance": [
+    {
+      "parameter": "molecular_weight",
+      "value": 300,
+      "unit": "g/mol",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "logP",
+      "value": 2,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "pKa",
+      "value": 7,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "fu",
+      "value": 0.1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "BP",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "K_liver",
+      "value": 2,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "K_kidney",
+      "value": 2,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "K_muscle",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "K_adipose",
+      "value": 5,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "K_brain",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "K_gut",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "K_lung",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    },
+    {
+      "parameter": "K_rest",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "CLint",
+      "value": 10,
+      "unit": "L/h",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "CLrenal",
+      "value": 0,
+      "unit": "L/h",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "filtration",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "ka",
+      "value": 1,
+      "unit": "1/h",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "fa",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "fg",
+      "value": 1,
+      "unit": "1",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": true
+    },
+    {
+      "parameter": "solubility",
+      "value": null,
+      "unit": "mg/L",
+      "classification": "assumed illustrative",
+      "source": "OpenPBPK illustrative defaults; no experimental measurement",
+      "uncertainty_cv": null,
+      "active": false
+    }
+  ],
+  "variables": [
+    {
+      "variable": "ID",
+      "quantity": "identifier",
+      "unit": "1"
+    },
+    {
+      "variable": "time",
+      "quantity": "time",
+      "unit": "h"
+    },
+    {
+      "variable": "BLOOD",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "LIVER",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "KIDNEY",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "REST",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "DEPOT",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "ELIM_H",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "ELIM_R",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "LOSS",
+      "quantity": "amount",
+      "unit": "mg"
+    },
+    {
+      "variable": "AUC_PLASMA",
+      "quantity": "exposure",
+      "unit": "mg*h/L"
+    },
+    {
+      "variable": "AUC_LIVER",
+      "quantity": "exposure",
+      "unit": "mg*h/L"
+    },
+    {
+      "variable": "AUC_KIDNEY",
+      "quantity": "exposure",
+      "unit": "mg*h/L"
+    },
+    {
+      "variable": "AUC_REST",
+      "quantity": "exposure",
+      "unit": "mg*h/L"
+    },
+    {
+      "variable": "C_plasma",
+      "quantity": "concentration",
+      "unit": "mg/L"
+    },
+    {
+      "variable": "C_liver",
+      "quantity": "concentration",
+      "unit": "mg/L"
+    },
+    {
+      "variable": "C_kidney",
+      "quantity": "concentration",
+      "unit": "mg/L"
+    },
+    {
+      "variable": "C_rest",
+      "quantity": "concentration",
+      "unit": "mg/L"
+    },
+    {
+      "variable": "Mass",
+      "quantity": "amount",
+      "unit": "mg"
+    }
+  ],
   "versions": ["4.5.0", "2.0.1"]
 }

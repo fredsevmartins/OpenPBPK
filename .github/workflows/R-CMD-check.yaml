@@ -4,7 +4,11 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2
@@ -31,10 +35,34 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::testthat, any::deSolve, any::PKNCA, any::lhs
+          extra-packages: any::testthat, any::deSolve, any::PKNCA, any::lhs, any::sensitivity
       - run: R CMD INSTALL .
       - run: Rscript -e 'testthat::test_local()'
       - run: Rscript validation/run.R
       - run: Rscript validation/examples.R
-      - name: Validate documentation and installed dependencies
-        run: Rscript -e 'tools::checkRd("man/openpbpk_simulate.Rd"); stopifnot(requireNamespace("mrgsolve"), requireNamespace("ggplot2"))'
+      - name: Execute extended workflows and published case
+        run: Rscript validation/extended.R
+      - name: Install and test built distribution
+        run: |
+          R CMD build .
+          mkdir -p "$RUNNER_TEMP/distribution-library"
+          R CMD INSTALL --library="$RUNNER_TEMP/distribution-library" OpenPBPK_0.2.0.tar.gz
+          Rscript -e '.libPaths(c(file.path(Sys.getenv("RUNNER_TEMP"),"distribution-library"),.libPaths())); stopifnot(as.character(packageVersion("OpenPBPK"))=="0.2.0"); b<-OpenPBPK::openpbpk_benchmark(); stopifnot(nrow(b$metrics)==2)'
+  clean-restore:
+    runs-on: ubuntu-latest
+    env:
+      RENV_CONFIG_CACHE_ENABLED: "FALSE"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.0'
+          use-public-rspm: true
+      - name: Native dependencies for pinned source packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libpng-dev libtiff-dev libjpeg-dev libtbb-dev
+      - name: Restore pinned environment in an empty library
+        run: |
+          Rscript -e 'install.packages("renv",repos="https://cloud.r-project.org"); renv::restore(library=file.path(Sys.getenv("RUNNER_TEMP"),"restored-library"),lockfile="renv.lock",prompt=FALSE)'
+          Rscript validation/restored-library.R

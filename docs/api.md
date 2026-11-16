@@ -17,3 +17,7 @@
 - `openpbpk_plot`: ggplot2 object; select profile, exposure, residual, distribution; supports result, population, evaluation, sensitivity, comparison. Log scales omit nonpositive simulated values.
 - `openpbpk_validate`: numerical accounting checks and errors; not an experimental validation certification.
 - `openpbpk_report`: writes an Rmd and companion RDS; source is portable with installed OpenPBPK. Optional HTML/PDF rendering uses rmarkdown/Pandoc/LaTeX. Returns generated path invisibly for source, rendered path otherwise.
+
+## Version 0.2 additions and changed semantics
+
+See [0.2 reference](improvements-0.2.md) for protocol/run, structure listing, provenance, nested uncertainty, published benchmark, Sobol method, parameter-specific variability, correlation matrices, times/dense output, ODE AUC and NCA diagnostics. These supersede the 0.1 descriptions of sampled AUC and independent-only variability above. All new public functions have installed help and executable examples.

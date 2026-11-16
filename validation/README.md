@@ -1,3 +1,13 @@
+# Verification update — 0.2.0
+
+The current suite has 244 passing assertions with no failures, warnings or skips, thirty original and five extended examples. See `evidence/tests-and-examples-0.2.txt`. Both kernels now have independent deSolve references (whole-body uses a separately assembled directed network). ODE exposure integrals remove sampled-AUC bias; PKNCA diagnostics retain output-grid convergence evidence. Tests exercise per-parameter evidence preservation, inactive parameters, correlated population draws, nested uncertainty, Sobol estimators and the observed Theoph case.
+
+Published Theoph observations, source documentation, calibration/held-out split, frozen fitted coefficients, predictions and RMSE/bias/AAFE are in `inst/benchmarks/theophylline/`. This is observed-data evaluation with held-out participants within the same study, not external validation. See its README for assumptions and exclusions. Plot: `reports/theophylline-benchmark.png`.
+
+The GitHub workflow checks three operating systems, a built source distribution and a fresh cache-free pinned restore. Its status must be read from the published commit. The local lockfile/library restoration log is separate from hosted clean-machine evidence.
+
+The record below describes 0.1.0 verification historically; current behavior and superseding limitations are documented in `docs/improvements-0.2.md`.
+
 # Scientific verification status
 
 Executed on Linux with R 4.5.0 and mrgsolve 2.0.1. See `evidence/` for exact package versions, session information, test/example logs, package-check output, and accounting errors. The tests exercise both ODE structures. Twelve named configurations compile through their shared structures. Thirty independently executable examples pass.

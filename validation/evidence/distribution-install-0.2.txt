@@ -1,0 +1,18 @@
+* installing *source* package ‘OpenPBPK’ ...
+** this is package ‘OpenPBPK’ version ‘0.2.0’
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (OpenPBPK)
+                  split n_subjects n_observations     RMSE        bias     AAFE
+1           calibration          6             66 1.039003 -0.05032488 1.199866
+2 held-out within-study          3             33 1.690499  0.36991919 1.333559
+Built distribution installed and exercised successfully

@@ -36,7 +36,7 @@ K_brain = 1,
 K_gut = 1,
 K_rest = 1
 $CMT
-ART VEN LUNG LIVER KIDNEY MUSCLE ADIPOSE BRAIN GUT REST DEPOT ELIM_H ELIM_R LOSS
+ART VEN LUNG LIVER KIDNEY MUSCLE ADIPOSE BRAIN GUT REST DEPOT ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LUNG AUC_LIVER AUC_KIDNEY AUC_MUSCLE AUC_ADIPOSE AUC_BRAIN AUC_GUT AUC_REST
 $ODE
 double c_art = ART/V_art;
 double c_ven = VEN/V_ven;
@@ -73,6 +73,15 @@ dxdt_DEPOT = -ka*DEPOT;
 dxdt_ELIM_H = eh;
 dxdt_ELIM_R = er;
 dxdt_LOSS = ka*DEPOT*(1-fa*fg);
+dxdt_AUC_PLASMA = VEN/V_ven/BP;
+dxdt_AUC_LUNG = LUNG/V_lung;
+dxdt_AUC_LIVER = LIVER/V_liver;
+dxdt_AUC_KIDNEY = KIDNEY/V_kidney;
+dxdt_AUC_MUSCLE = MUSCLE/V_muscle;
+dxdt_AUC_ADIPOSE = ADIPOSE/V_adipose;
+dxdt_AUC_BRAIN = BRAIN/V_brain;
+dxdt_AUC_GUT = GUT/V_gut;
+dxdt_AUC_REST = REST/V_rest;
 $TABLE
 double C_plasma = VEN/V_ven/BP;
 double C_lung = LUNG/V_lung;

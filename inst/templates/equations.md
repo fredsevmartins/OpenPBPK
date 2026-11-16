@@ -82,3 +82,5 @@ References:
   Composition data are provided for inspection; this algorithm is not implemented.
 - Wilkinson GR, Shand DG (1975). A physiological approach to hepatic drug clearance.
   Clinical Pharmacology and Therapeutics 18:377-390. doi:10.1002/cpt1975184377.
+
+Version 0.2 auxiliary states: for every exposed concentration C, dAUC_C/dt = C. Units are mg*h/L. These states are not drug amounts and are never included in Mass or administered-dose accounting. Their integrals use the same adaptive solver as the PBPK equations. Output-grid NCA provides an independent sampled-exposure diagnostic.

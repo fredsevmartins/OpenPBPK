@@ -1,0 +1,166 @@
+api: .......................................
+benchmark: ...........
+improvements: .......................................................................Registered S3 method overwritten by 'sensitivity':
+  method    from
+  print.src dplyr
+............
+science: ...............................................................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+PASS: 244 FAIL: 0 WARN: 0 SKIP: 0
+Running examples/PBPK-001.R
+Running examples/PBPK-002.R
+Running examples/PBPK-003.R
+Running examples/PBPK-004.R
+Running examples/PBPK-005.R
+Running examples/PBPK-006.R
+Running examples/PBPK-007.R
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1    C_muscle 85.86307 2.268425  1.8 85.86307 85.86219         1.027159e-05
+  nca_converged method                                      peak_method
+1          TRUE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+Running examples/PBPK-008.R
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1   C_adipose 133.7268 3.504911  7.2 133.7268 133.7257         8.352021e-06
+  nca_converged method                                      peak_method
+1          TRUE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+Running examples/PBPK-009.R
+  compartment      AUC     Cmax      Tmax  AUC_ode  AUC_nca
+1     C_brain 139.0063 10.97805 0.1299942 139.0063 139.0085
+  relative_discrepancy nca_converged method
+1         1.576078e-05          TRUE    ode
+                                       peak_method           units
+1 Maximum over output times; not an exact extremum mg*h/L; mg/L; h
+Running examples/PBPK-010.R
+Running examples/PBPK-011.R
+Running examples/PBPK-012.R
+  CLint  extraction
+1     1 0.001148033
+2    10 0.011362929
+3   100 0.103086964
+4  1000 0.534743700
+Running examples/PBPK-013.R
+Running examples/PBPK-014.R
+      time   ELIM_H   ELIM_R
+2476 239.5 54.91640 41.24437
+2477 239.6 54.91934 41.24658
+2478 239.7 54.92229 41.24879
+2479 239.8 54.92522 41.25100
+2480 239.9 54.92816 41.25320
+2481 240.0 54.93109 41.25540
+Running examples/PBPK-015.R
+      parameter sensitivity                                             method
+CLint     CLint  -0.1859737 Finite difference elasticity of ODE-integrated AUC
+fu           fu  -0.3262631 Finite difference elasticity of ODE-integrated AUC
+Running examples/PBPK-016.R
+Running examples/PBPK-017.R
+Running examples/PBPK-018.R
+Running examples/PBPK-019.R
+   individual body_weight flow_scale     CLint
+1           1    54.38795  1.1020815  8.046096
+2           2    74.17580  0.9431158 10.901426
+3           3    64.18443  1.1174140  9.568376
+4           4    61.66289  0.9312597 14.919756
+5           5    83.38908  0.8754733  7.266267
+6           6    65.56143  1.2955659 10.314123
+7           7    80.61692  1.0835649 13.210039
+8           8    59.32313  0.8535975  9.076806
+9           9    65.26297  1.2999003 10.997985
+10         10    66.25764  0.7976378 10.222939
+11         11    76.10732  0.9808078 11.821679
+12         12    81.80111  1.2169476  6.829233
+Running examples/PBPK-020.R
+Running examples/PBPK-021.R
+           time     C_plasma
+2  0.000000e+00 0.000000e+00
+3  1.000000e-05 3.157297e-08
+4  1.156888e-05 4.225600e-08
+5  1.338389e-05 5.655209e-08
+6  1.548365e-05 7.568353e-08
+7  1.791284e-05 1.012862e-07
+8  2.072315e-05 1.355581e-07
+9  2.397435e-05 1.814003e-07
+10 2.773563e-05 2.427491e-07
+11 3.208700e-05 3.248458e-07
+Running examples/PBPK-022.R
+Running examples/PBPK-023.R
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1    C_plasma 55.56413 24.88723    0 55.56413 55.56502         1.601936e-05
+  nca_converged method                                      peak_method
+1          TRUE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+Running examples/PBPK-024.R
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1    C_plasma 27.96645 1.154724 1.36 27.96645 27.96642         1.001571e-06
+  nca_converged method                                      peak_method
+1          TRUE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+Running examples/PBPK-025.R
+[1] 0.02875891
+Running examples/PBPK-026.R
+          parameter sensitivity
+CLint         CLint   -0.185946
+fu               fu   -0.326125
+K_adipose K_adipose   -0.374971
+                                                      method
+CLint     Finite difference elasticity of ODE-integrated AUC
+fu        Finite difference elasticity of ODE-integrated AUC
+K_adipose Finite difference elasticity of ODE-integrated AUC
+Running examples/PBPK-027.R
+  parameter sensitivity                                    method
+1     CLint  -0.4967009 Global Latin hypercube Spearman screening
+2        fu  -0.6231672 Global Latin hypercube Spearman screening
+3 K_adipose  -0.6814516 Global Latin hypercube Spearman screening
+Running examples/PBPK-028.R
+Running examples/PBPK-029.R
+Running examples/PBPK-030.R
+[1] "/tmp/Rtmpbl9c3p/PBPK-030.Rmd"
+30 examples passed
+Running extended examples/correlated-uncertainty.R
+Running extended examples/improved-exposure.R
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1    C_plasma 28.69926 24.88723    0 28.69926 29.52982           0.02893996
+  nca_converged method                                      peak_method
+1         FALSE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+  compartment      AUC     Cmax Tmax  AUC_ode  AUC_nca relative_discrepancy
+1    C_plasma 28.69926 24.88723    0 28.69926 28.69944         6.050368e-06
+  nca_converged method                                      peak_method
+1          TRUE    ode Maximum over output times; not an exact extremum
+            units
+1 mg*h/L; mg/L; h
+Running extended examples/published-theophylline.R
+                  split n_subjects n_observations     RMSE        bias     AAFE
+1           calibration          6             66 1.039003 -0.05032488 1.199866
+2 held-out within-study          3             33 1.690499  0.36991919 1.333559
+[1] "Within-study held-out assessment, not external validation. Subjects 1,7,10 excluded for nonzero predose concentration; zero initial amounts assumed. Observed serum concentrations treated as plasma; adult physiology assumed because age is unavailable. fu=BP=fa=fg=1, no renal clearance; common tissue Kp; CLint scaled as weight^0.75. Fitted clearance and partition parameters are apparent, not independently measured or tissue-validated. Do not interpret this case as general clinical predictive validation."
+Running extended examples/reusable-protocol.R
+  structure        model compartments   engine
+1   minimal minimal_pbpk            4 mrgsolve
+2     whole   whole_body           10 mrgsolve
+Running extended examples/sobol-sensitivity.R
+  parameter sensitivity total_order
+1     CLint   0.2611657   0.2425015
+2        fu   0.7693459   0.7625668
+                                                   method
+1 Sobol first and total order; independent uniform bounds
+2 Sobol first and total order; independent uniform bounds
+$first
+    original         bias std. error min. c.i. max. c.i.
+X1 0.2611657 -0.017467313 0.07835433 0.1215504 0.4395256
+X2 0.7693459 -0.003944723 0.02472029 0.7217914 0.8147285
+
+$total
+    original         bias std. error min. c.i. max. c.i.
+X1 0.2425015 0.0009426109 0.02948937  0.181656 0.2957031
+X2 0.7625668 0.0158614346 0.08146934  0.549439 0.9181530
+
+Five extended examples passed
+All model configurations compile; route mass/positivity/flow checks passed.

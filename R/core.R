@@ -14,6 +14,7 @@
 #' @export
 openpbpk_list_models <- function() {
   data.frame(model=names(.registry), engine="mrgsolve", structure=unname(.registry),
+             kind=ifelse(names(.registry)%in%c("minimal_pbpk","whole_body"),"ODE structure","workflow alias"),
              status="Numerically verified educational model; no clinical validation")
 }
 
@@ -58,23 +59,42 @@ openpbpk_load_model <- function(name="minimal_pbpk") {
  key <- unname(.registry[name])
  if(!exists(key,.model_cache,inherits=FALSE)) .model_cache[[key]] <- mrgsolve::mread(paste0(key,"_pbpk"),
       project=system.file("models",package="OpenPBPK"), soloc=tempdir(), quiet=TRUE)
+ compound <- openpbpk_compound()
  structure(list(name=name, structure=key, engine=.model_cache[[key]],
-   physiology=openpbpk_physiology(), compound=openpbpk_compound()), class="openpbpk_model")
+   physiology=openpbpk_physiology(), compound=compound,
+   parameter_metadata=.compound_metadata(compound)), class="openpbpk_model")
 }
 
 #' Set compound parameters with provenance
 #' @export
-openpbpk_set_compound <- function(model, ..., provenance="User supplied; evidence not independently verified") {
+openpbpk_set_compound <- function(model, ..., provenance="User supplied; evidence not independently verified",
+ classification=c("assumed illustrative","observed","literature-derived","estimated"), uncertainty_cv=NULL) {
+ classification <- match.arg(classification)
  x <- list(...)
  if (is.null(names(x)) && length(x)) stop("Use named parameters")
- if (any(!names(x) %in% names(model$compound))) stop("Unknown compound parameter")
+ if (any(!names(x) %in% setdiff(names(model$compound),"provenance"))) stop("Unknown compound parameter")
+ if(any(grepl("^K_",names(x)) & !names(x)%in%.active_compound(model))) stop("Partition parameter inactive in selected model")
+ if(length(x) && (any(names(x)=="") || anyDuplicated(names(x)))) stop("Use unique named parameters")
  c <- utils::modifyList(model$compound,x)
  for (n in setdiff(names(c),c("name","provenance","solubility","logP","pKa"))) .scalar(c[[n]],n)
  for (n in c("logP","pKa")) if(!is.numeric(c[[n]]) || length(c[[n]])!=1 || !is.finite(c[[n]])) stop("Finite metadata required")
  for (n in c("fu","fa","fg","filtration")) if (c[[n]]>1) stop(n," must be <=1")
  for (n in c("BP",grep("^K_",names(c),value=TRUE),"molecular_weight")) .scalar(c[[n]],n,strict=TRUE)
  if (!is.na(c$solubility)) .scalar(c$solubility,"solubility",strict=TRUE)
- c$provenance <- provenance; model$compound <- c; model
+ if(length(x)) c$provenance <- provenance
+ md <- model$parameter_metadata
+ if(is.null(md)) md <- .compound_metadata(model$compound)
+ changed <- intersect(names(x),md$parameter)
+ idx <- match(changed,md$parameter)
+ md$value[idx] <- vapply(c[changed],as.numeric,numeric(1))
+ md$classification[idx] <- classification; md$source[idx] <- provenance
+ md$uncertainty_cv[idx] <- NA_real_
+ if(!is.null(uncertainty_cv)) {
+   if(is.null(names(uncertainty_cv)) || any(!names(uncertainty_cv)%in%changed) ||
+      any(!is.finite(uncertainty_cv)) || any(uncertainty_cv<0)) stop("uncertainty_cv must name changed parameters and be nonnegative")
+   md$uncertainty_cv[match(names(uncertainty_cv),md$parameter)] <- uncertainty_cv
+ }
+ model$parameter_metadata <- md; model$compound <- c; model
 }
 
 #' Set explicit adult physiology scenarios
@@ -82,16 +102,22 @@ openpbpk_set_compound <- function(model, ..., provenance="User supplied; evidenc
 openpbpk_set_physiology <- function(model, body_weight=NULL, flow_scale=1, gfr_scale=1) {
  .scalar(flow_scale,"flow_scale",strict=TRUE); .scalar(gfr_scale,"gfr_scale")
  p <- model$physiology
+ transformed <- p$transformed_parameters
  if (!is.null(body_weight)) {
    .scalar(body_weight,"body_weight",strict=TRUE)
    if (body_weight < 40 || body_weight > 200) stop("Adult scaling supported only for 40-200 kg")
    ratio <- body_weight/p$body_weight
+   if(ratio!=1) transformed <- union(transformed,c("body_weight","blood_volume","cardiac_output","gfr",paste0("V_",names(p$volumes)),paste0("Q_",names(p$flows))))
    p$volumes <- p$volumes*ratio; p$blood_volume <- p$blood_volume*ratio
    p$flows <- p$flows*ratio^0.75; p$cardiac_output <- p$cardiac_output*ratio^0.75
    p$gfr <- p$gfr*ratio^0.75; p$body_weight <- body_weight
  }
  p$flows <- p$flows*flow_scale; p$cardiac_output <- p$cardiac_output*flow_scale
  p$gfr <- p$gfr*gfr_scale
+ if(flow_scale!=1) transformed <- union(transformed,c("cardiac_output",paste0("Q_",names(p$flows))))
+ if(gfr_scale!=1) transformed <- union(transformed,"gfr")
+ p$transformed_parameters <- transformed
+ p$scenario <- list(body_weight=p$body_weight,flow_scale=flow_scale,gfr_scale=gfr_scale)
  p$assumptions <- paste(p$assumptions,"Adult volume-linear and flow-allometric scenario scaling; not disease validation")
  model$physiology <- p; model
 }
@@ -120,7 +146,7 @@ openpbpk_parameters <- function(model) {
 #' Simulate an amount-based PBPK model
 #' @export
 openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
- delta=0.1, interval=24, n=1L, infusion=0, rtol=1e-8, atol=1e-10) {
+ delta=0.1, interval=24, n=1L, infusion=0, rtol=1e-8, atol=1e-10, times=NULL, dense=TRUE) {
  route <- match.arg(route)
  for (nm in c("dose","infusion")) .scalar(get(nm),nm)
  for (nm in c("end","delta","interval","rtol","atol")) .scalar(get(nm),nm,strict=TRUE)
@@ -142,12 +168,25 @@ openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
  cmt <- if (route=="oral") "DEPOT" else if (model$structure=="minimal") "BLOOD" else "VEN"
  ev <- mrgsolve::ev(amt=dose, cmt=cmt, ii=interval, addl=n-1,
                     rate=if(infusion>0) dose/infusion else 0)
- out <- mrgsolve::mrgsim_df(engine, events=ev, end=end, delta=delta)
+ if(!is.null(times) && (!is.numeric(times) || any(!is.finite(times)) || any(times<0 | times>end))) stop("times must be finite within simulation interval")
+ if(!is.logical(dense) || length(dense)!=1 || is.na(dense)) stop("dense must be TRUE or FALSE")
+ extra <- c(0,end,times)
+ if(dense) {
+   event_times <- seq(0,by=interval,length.out=n)
+   # Dense output resolves fast blood mixing; integration remains adaptive LSODA.
+   offsets <- c(0,exp(seq(log(1e-5),log(min(1,interval/2)),length.out=80)))
+   extra <- c(extra,as.vector(outer(event_times,offsets,"+")),
+       event_times-1e-8,event_times+infusion,event_times+infusion-1e-8)
+ }
+ extra <- sort(unique(extra[extra>=0 & extra<=end]))
+ grid <- mrgsolve::tgrid(start=0,end=end,delta=delta,add=extra)
+ out <- mrgsolve::mrgsim_df(engine, events=ev, tgrid=grid)
  # Keep post-event values at duplicate times, including t=0.
  out <- out[!duplicated(out$time,fromLast=TRUE),,drop=FALSE]
  structure(list(data=out,model=model,dosing=list(dose=dose,route=route,interval=interval,n=n,
-   infusion=infusion,end=end,delta=delta),solver=list(rtol=rtol,atol=atol),
-   units=list(time="h",amount="mg",concentration="mg/L"),
+   infusion=infusion,end=end,delta=delta,times=times,dense=dense),solver=list(rtol=rtol,atol=atol),
+   units=list(time="h",amount="mg",concentration="mg/L",exposure="mg*h/L"),
+   variables=.variable_metadata(names(out)),
    versions=c(R=as.character(getRversion()),mrgsolve=as.character(utils::packageVersion("mrgsolve")))),class="openpbpk_result")
 }
 

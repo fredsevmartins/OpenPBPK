@@ -10,3 +10,5 @@ renv/staging/
 *.tar.gz
 reports/*.html
 reports/*.pdf
+
+Rplots.pdf

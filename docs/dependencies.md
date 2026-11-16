@@ -1,3 +1,9 @@
+# Dependency update — 0.2.0
+
+`sensitivity` 1.31.0 (GPL-2) and its native/transitive dependencies are now installed and executed. Sobol analysis uses `sensitivity::sobolSalt(model, X1, X2, scheme="A", nboot=...)`; first/total estimates and bootstrap tables are preserved. The current source-built RcppParallel is 5.1.11-1. The 0.2 lockfile records the expanded environment; dependency audit tables and restoration logs accompany validation evidence. `units` remains optional and unused: the engine enforces a documented fixed-unit convention and records per-variable units.
+
+The historical 0.1.0 setup notes follow; statements there that sensitivity was unavailable are superseded by this update.
+
 # Dependency verification
 
 Actual installed versions and licenses are retained in `validation/evidence/dependencies.csv`; the transitive environment is pinned in `renv.lock` (R 4.5.0). Package installation, model compilation, package examples, vignettes and numerical tests have been executed, not inferred from declarations.

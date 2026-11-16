@@ -13,6 +13,7 @@ result <- readRDS("verification.rds")
 result$model$name
 result$model$physiology
 result$model$compound
+openpbpk_provenance(result$model)
 ```
 ## Equations
 Amounts A are in mg, time in h, volumes V in L, blood flows Q in L/h.

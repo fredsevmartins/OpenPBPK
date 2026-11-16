@@ -1,0 +1,13 @@
+# Published theophylline reference case
+
+The unmodified observations in observed.csv are from `datasets::Theoph` in R 4.5.0 (132 rows, 12 subjects, 11 samples each). Source documentation is retained in upstream-help.txt. R datasets are distributed with R under GPL-2-or-later; OpenPBPK is GPL-3-or-later. The original experiment is attributed to Robert Upton in Boeckmann, A.J., Sheiner, L.B. and Beal, S.L. (1994), NONMEM Users Guide Part V, NONMEM Project Group, UCSF. See also Davidian and Giltinan (1995), sections 5.5/6.6, and Pinheiro and Bates (2000), appendix A.29.
+
+Units: Wt kg, Dose mg/kg oral (simulation dose = Wt * Dose mg), Time h, conc serum mg/L. Subject identifiers are strings, not the ordered-factor rank used in R display.
+
+The benchmark uses the whole-body PBPK kernel, reference adult anatomy scaled to weight, and zero initial drug amounts. Participants 1, 7 and 10 have nonzero predose concentrations and are excluded by that compatibility criterion, not by goodness of fit. Calibration participants are 2,3,4,5,6,8; held-out participants are 9,11,12. The split is fixed in code, with no use of held-out observations in fitting. Ages are not supplied; adult applicability is an assumption. Serum is approximated as plasma.
+
+Three apparent parameters are estimated with stats::optim (L-BFGS-B, unweighted squared concentration errors): CLint at 70 kg, ka, and one Kp shared across all tissues. Bounds are 0.01-100 L/h, 0.05-10 /h and 0.05-5, respectively. Body-weight scaling of fitted CLint uses exponent 0.75. The assumptions fu=1, BP=1, fa=1, fg=1, filtration=0 and CLrenal=0 are not measured compound values. Therefore fitted clearance is apparent and the common Kp is not a tissue-specific physiological measurement. Molecular-weight/lipophilicity metadata from the illustrative template do not enter the equations and are not asserted to describe theophylline.
+
+reference-fit.json freezes the actual calibration, split, objective and limitations; predictions.csv retains each observed/predicted pair and split; metrics.csv reports RMSE (mg/L), signed bias (mg/L) and AAFE (geometric mean of absolute fold error, positive observations only). Both zero predose and positive samples contribute to RMSE. Run `openpbpk_benchmark(refit=TRUE, output_dir=...)` to repeat calibration, or the default to reproduce predictions without refitting.
+
+Results: calibration RMSE approximately 1.039 mg/L, AAFE 1.200; held-out RMSE approximately 1.690 mg/L, AAFE 1.334. These are measurements of fit/performance, not prespecified acceptance thresholds. Held-out results are within the same study; they are not external validation or general clinical validation. No renal, binding or tissue measurements independently validate the fitted parameters.

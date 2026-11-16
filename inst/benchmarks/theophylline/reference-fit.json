@@ -1,0 +1,32 @@
+{
+  "coefficients": {
+    "CLint": 3.128702566963089,
+    "ka": 0.9999180107827712,
+    "K_shared": 0.42498422055376234
+  },
+  "calibration_subjects": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8"
+  ],
+  "held_out_subjects": [
+    "9",
+    "11",
+    "12"
+  ],
+  "excluded_subjects": [
+    "1",
+    "7",
+    "10"
+  ],
+  "optimization": {
+    "convergence": 0,
+    "objective": 1.0795264694854512,
+    "method": "stats::optim L-BFGS-B"
+  },
+  "limitations": "Within-study held-out assessment, not external validation. Subjects 1,7,10 excluded for nonzero predose concentration; zero initial amounts assumed. Observed serum concentrations treated as plasma; adult physiology assumed because age is unavailable. fu=BP=fa=fg=1, no renal clearance; common tissue Kp; CLint scaled as weight^0.75. Fitted clearance and partition parameters are apparent, not independently measured or tissue-validated. Do not interpret this case as general clinical predictive validation.",
+  "source": "datasets::Theoph (R 4.5.0); Boeckmann, Sheiner & Beal (1994), NONMEM Users Guide Part V; study by Robert Upton"
+}

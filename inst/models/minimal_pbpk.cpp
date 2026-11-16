@@ -20,7 +20,7 @@ K_liver = 2,
 K_kidney = 2,
 K_rest = 1
 $CMT
-BLOOD LIVER KIDNEY REST DEPOT ELIM_H ELIM_R LOSS
+BLOOD LIVER KIDNEY REST DEPOT ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LIVER AUC_KIDNEY AUC_REST
 $ODE
 double c_blood = BLOOD/V_blood;
 double c_liver = LIVER/V_liver;
@@ -43,6 +43,10 @@ dxdt_DEPOT = -ka*DEPOT;
 dxdt_ELIM_H = eh;
 dxdt_ELIM_R = er;
 dxdt_LOSS = ka*DEPOT*(1-fa*fg);
+dxdt_AUC_PLASMA = BLOOD/V_blood/BP;
+dxdt_AUC_LIVER = LIVER/V_liver;
+dxdt_AUC_KIDNEY = KIDNEY/V_kidney;
+dxdt_AUC_REST = REST/V_rest;
 $TABLE
 double C_plasma = BLOOD/V_blood/BP;
 double C_liver = LIVER/V_liver;

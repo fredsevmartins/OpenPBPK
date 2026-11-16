@@ -1,0 +1,17 @@
+test_that("published case is traceable with disjoint calibration and held-out subjects", {
+ b<-openpbpk_benchmark()
+ expect_s3_class(b,"openpbpk_benchmark")
+ expect_length(intersect(b$calibration_subjects,b$held_out_subjects),0)
+ expect_length(intersect(b$excluded_subjects,b$data$subject),0)
+ expect_equal(sort(unique(b$data$subject)),sort(c(b$calibration_subjects,b$held_out_subjects)))
+ expect_equal(b$metrics$n_observations,c(66,33))
+ expect_true(all(is.finite(b$metrics$RMSE)))
+ expect_match(b$limitations,"not external validation")
+ expect_match(b$source,"Boeckmann")
+ expect_s3_class(openpbpk_plot(b),"ggplot")
+ # Frozen predictions must be reproducible, without refitting held-out subjects.
+ path<-system.file("benchmarks","theophylline","predictions.csv",package="OpenPBPK")
+ reference<-utils::read.csv(path)
+ expect_equal(b$data$predicted,reference$predicted,tolerance=1e-5)
+ expect_error(openpbpk_benchmark("unknown"),"Available benchmark")
+})

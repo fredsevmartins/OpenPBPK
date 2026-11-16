@@ -1,7 +1,7 @@
 Package: OpenPBPK
 Type: Package
 Title: Reproducible Physiologically Based Pharmacokinetic Simulation
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(person("Frederico", "Martins", role=c("aut", "cre"),
     email="45317633+fredsevmartins@users.noreply.github.com"),
     person("OpenPBPK", "Contributors", role="ctb"))
@@ -12,7 +12,7 @@ License: GPL (>= 3) + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: mrgsolve (>= 1.6.0), ggplot2, jsonlite, stats, utils
-Suggests: deSolve, PKNCA, lhs, testthat (>= 3.0.0), rmarkdown,
+Suggests: deSolve, PKNCA, lhs, sensitivity, testthat (>= 3.0.0), rmarkdown,
     knitr, renv, dplyr, tidyr
 VignetteBuilder: knitr
 Config/testthat/edition: 3

@@ -5,7 +5,7 @@
 "ggplot2","4.0.4","MIT + file LICENSE","Installed"
 "dplyr","1.1.4","MIT + file LICENSE","Installed"
 "tidyr","1.3.1","MIT + file LICENSE","Installed"
-"sensitivity",NA,NA,"Not installed; not required for implemented workflows"
+"sensitivity","1.31.0","GPL-2","Installed"
 "lhs","1.2.0","GPL-3","Installed"
 "testthat","3.2.3","MIT + file LICENSE","Installed"
 "jsonlite","1.9.1","MIT + file LICENSE","Installed"
