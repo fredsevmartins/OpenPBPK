@@ -1,0 +1,84 @@
+Amounts A are in mg, time in h, volumes V in L, blood flows Q in L/h.
+Blood-to-plasma ratio BP is dimensionless; tissue-to-plasma Kp is dimensionless.
+Tissue concentration Ct = At/Vt (mg/L); exiting blood concentration Cvt = Ct BP/Kpt.
+Unbound tissue-equilibrated plasma concentration is fu Ct/Kpt.
+
+For an ordinary perfusion-limited tissue:
+
+    dAt/dt = Qt (Ca - Ct BP/Kpt)
+
+Hepatic removal H = fu CLint Cliver/Kpliver (mg/h).
+Renal removal R = (fu GFR + CLrenal) Ckidney/Kpkidney (mg/h).
+CLint is unbound intrinsic clearance (L/h); CLrenal is an additional
+plasma-referenced intrinsic renal clearance (L/h), not measured systemic clearance.
+Filtration-only elimination is a simplified model with rapid equilibration;
+no secretion, reabsorption, transporter kinetics or urine compartments are modeled.
+The filtration switch multiplies reference GFR. Kidney perfusion limits removal.
+
+Whole-body routing:
+
+    Qliver = Qhepatic_artery + Qgut
+    dAgut/dt = Qgut (Ca - Cvgut)
+    dAliver/dt = Qhepatic_artery Ca + Qgut Cvgut - Qliver Cvliver + absorption - H
+    dAven/dt = sum(nonportal Qt Cvt) + Qliver Cvliver - CO Cv
+    dAlung/dt = CO (Cv - Cvlung)
+    dAart/dt = CO (Cvlung - Ca)
+
+All arterial branches sum to cardiac output. The source lung bronchial flow is
+not used as pulmonary flow: this model assigns the complete cardiac output to
+the pulmonary circuit and omits a separate bronchial circulation.
+Source liver flow includes gut flow; the difference is hepatic arterial flow.
+Other omitted organs are aggregated in rest. Rest flow is the cardiac-output
+residual, rather than a sum of rounded source flows.
+
+The minimal model has a single well-mixed BLOOD compartment and liver, kidney
+and remaining tissue amounts. It omits artery/vein and lung transit. Its three
+organ flows sum to cardiac output; gut and hepatic arterial flows are lumped
+into hepatic supply. Oral absorption enters liver directly as a reduced portal
+input. The rest volume aggregates all nonhepatic/nonrenal source tissues.
+
+    dAblood/dt = -sum(Qt (Cb - Cvt))
+    dAliver/dt = Qliver (Cb - Cvliver) + absorption - H
+    dAkidney/dt = Qkidney (Cb - Cvkidney) - R
+    dArest/dt = Qrest (Cb - Cvrest)
+
+Oral depot: dD/dt = -ka D; absorption = ka D fa fg into liver.
+Presystemic loss = ka D (1-fa fg). Hepatic first-pass removal is emergent,
+not applied twice. All absorbed dose reaches portal liver after gut-wall survival;
+the gut tissue compartment represents perfused gut tissue, not lumen contents.
+IV dosing enters BLOOD (minimal) or VEN (whole body). Infusion is mg/h.
+Initial amounts are zero before the first event. ELIM_H, ELIM_R and LOSS
+accumulate irreversible removal. Total amount including depot and sinks equals
+cumulative administered amount, including partially delivered infusions.
+
+At steady state, hepatic blood clearance is Qh fu CLint/(Qh BP + fu CLint),
+and hepatic extraction is fu CLint/(Qh BP + fu CLint). The dynamic liver ODE
+already produces this well-stirred limit: do not apply well-stirred clearance
+again to the liver tissue concentration. The analogous renal limit is
+Qk (fu GFR + CLrenal)/(Qk BP + fu GFR + CLrenal).
+
+Assumptions: linear, instantaneous binding, constant physiology, perfusion-limited
+distribution, fixed user-supplied partition coefficients, no metabolites.
+logP, pKa, molecular weight and solubility are metadata only. No partition or
+solubility prediction algorithm is implied. Blood arterial fraction 0.25 is an
+explicit illustrative assumption, not a sourced physiological constant.
+Blood volumes are separate transport pools; source tissue volumes are effective
+volumes as tabulated, without an additional vascular correction. These are not
+a claim of anatomical body-volume closure to body weight expressed in liters.
+
+References:
+
+- Davies B, Morris T (1993). Physiological parameters in laboratory animals and humans.
+  Pharmaceutical Research 10:1093-1095. doi:10.1023/A:1018943613122.
+- Brown RP et al. (1997). Physiological parameter values for physiologically based
+  pharmacokinetic models. Toxicology and Industrial Health 13:407-484.
+  doi:10.1177/074823379701300401.
+- ILSI Risk Science Institute (1994). Physiological Parameter Values for PBPK Models.
+  Human tissue volumes as transcribed in httk 2.7.4, tissue.data.
+- Pearce RG et al. (2017). httk: R Package for High-Throughput Toxicokinetics.
+  Journal of Statistical Software 79(4). doi:10.18637/jss.v079.i04.
+- Schmitt W (2008). General approach for the calculation of tissue to plasma
+  partition coefficients. Toxicology in Vitro 22:457-467. doi:10.1016/j.tiv.2007.09.010.
+  Composition data are provided for inspection; this algorithm is not implemented.
+- Wilkinson GR, Shand DG (1975). A physiological approach to hepatic drug clearance.
+  Clinical Pharmacology and Therapeutics 18:377-390. doi:10.1002/cpt1975184377.

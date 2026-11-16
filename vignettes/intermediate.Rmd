@@ -1,0 +1,25 @@
+---
+title: "OpenPBPK: intermediate tutorial"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{OpenPBPK intermediate}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+This tutorial uses reference adult human physiology and an illustrative compound.
+Time is in h, amounts in mg, concentrations in mg/L. See package help for equations,
+source references and limitations. No experimental validation is implied.
+
+```{r}
+library(OpenPBPK)
+m <- openpbpk_load_model("whole_body")
+m <- openpbpk_set_compound(m, CLint=20, fu=.2, provenance="Illustrative tutorial")
+s <- openpbpk_simulate_oral(m, dose=100)
+openpbpk_plot(s,tissues=c("C_plasma","C_liver"))
+openpbpk_metrics(s)
+```
+
+Inspect parameter provenance before substituting compound values. Whole-body plasma
+is venous plasma. Numerical accounting checks assess the equations, not predictive
+accuracy. Sensitivity and population assumptions must be justified for each use.

@@ -1,0 +1,167 @@
+"Tissue","Species","Reference","variable","value"
+"adipose","Human","Schmitt 2008","Fcell",0.86
+"bone","Human","Schmitt 2008","Fcell",0.9
+"brain","Human","Schmitt 2008","Fcell",0.995
+"gut","Human","Schmitt 2008","Fcell",0.9
+"heart","Human","Schmitt 2008","Fcell",0.75
+"kidney","Human","Schmitt 2008","Fcell",0.835
+"liver","Human","Schmitt 2008","Fcell",0.77
+"lung","Human","Schmitt 2008","Fcell",0.8
+"muscle","Human","Schmitt 2008","Fcell",0.85
+"placenta","Human","Httk estimate, various references needed; Lee 1972","Fcell",0.724
+"red blood cells","Human","Schmitt 2008","Fcell",1
+"skin","Human","Schmitt 2008","Fcell",0.4
+"spleen","Human","Schmitt 2008","Fcell",0.745
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","Fcell",0.86
+"adipose","Human","Schmitt 2008","Fint",0.14
+"bone","Human","Schmitt 2008","Fint",0.1
+"brain","Human","Schmitt 2008","Fint",0.005
+"gut","Human","Schmitt 2008","Fint",0.096
+"heart","Human","Schmitt 2008","Fint",0.25
+"kidney","Human","Schmitt 2008","Fint",0.165
+"liver","Human","Schmitt 2008","Fint",0.23
+"lung","Human","Schmitt 2008","Fint",0.2
+"muscle","Human","Schmitt 2008","Fint",0.15
+"placenta","Human","Httk estimate, various references needed; Lee 1972","Fint",0.276
+"red blood cells","Human","Schmitt 2008","Fint",0
+"skin","Human","Schmitt 2008","Fint",0.6
+"spleen","Human","Schmitt 2008","Fint",0.255
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","Fint",0.14
+"adipose","Human","Schmitt 2008","FWc",0.02002
+"bone","Human","Schmitt 2008","FWc",0.26
+"brain","Human","Schmitt 2008","FWc",0.8043
+"gut","Human","Schmitt 2008","FWc",0.78
+"heart","Human","Schmitt 2008","FWc",0.6957
+"kidney","Human","Schmitt 2008","FWc",0.7661
+"liver","Human","Schmitt 2008","FWc",0.7244
+"lung","Human","Schmitt 2008","FWc",0.8038
+"muscle","Human","Schmitt 2008","FWc",0.7991
+"placenta","Human","Httk estimate, various references needed; Lee 1972","FWc",0.793
+"red blood cells","Human","Schmitt 2008","FWc",0.6643
+"skin","Human","Schmitt 2008","FWc",0.427
+"spleen","Human","Schmitt 2008","FWc",0.7699
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","FWc",0.69
+"adipose","Human","Schmitt 2008","FLc",0.934
+"bone","Human","Schmitt 2008","FLc",0.02
+"brain","Human","Schmitt 2008","FLc",0.1123
+"gut","Human","Schmitt 2008","FLc",0.07
+"heart","Human","Schmitt 2008","FLc",0.1375
+"kidney","Human","Schmitt 2008","FLc",0.06407
+"liver","Human","Schmitt 2008","FLc",0.09231
+"lung","Human","Schmitt 2008","FLc",0.01316
+"muscle","Human","Schmitt 2008","FLc",0.02387
+"placenta","Human","Httk estimate, various references needed; Lee 1972","FLc",0.0083
+"red blood cells","Human","Schmitt 2008","FLc",0.00501
+"skin","Human","Schmitt 2008","FLc",0.2831
+"spleen","Human","Schmitt 2008","FLc",0.03946
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","FLc",0.05
+"adipose","Human","Schmitt 2008","FPc",0.04601
+"bone","Human","Schmitt 2008","FPc",0.21
+"brain","Human","Schmitt 2008","FPc",0.08341
+"gut","Human","Schmitt 2008","FPc",0.15
+"heart","Human","Schmitt 2008","FPc",0.1668
+"kidney","Human","Schmitt 2008","FPc",0.1698
+"liver","Human","Schmitt 2008","FPc",0.1833
+"lung","Human","Schmitt 2008","FPc",0.183
+"muscle","Human","Schmitt 2008","FPc",0.177
+"placenta","Human","Httk estimate, various references needed; Lee 1972","FPc",0.1535
+"red blood cells","Human","Schmitt 2008","FPc",0.3307
+"skin","Human","Schmitt 2008","FPc",0.2898
+"spleen","Human","Schmitt 2008","FPc",0.1907
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","FPc",0.16
+"adipose","Human","Schmitt 2008","Fn_Lc",0.9361
+"bone","Human","Schmitt 2008","Fn_Lc",0.85
+"brain","Human","Schmitt 2008","Fn_Lc",0.3734
+"gut","Human","Schmitt 2008","Fn_Lc",0.69
+"heart","Human","Schmitt 2008","Fn_Lc",0.8901
+"kidney","Human","Schmitt 2008","Fn_Lc",0.6375
+"liver","Human","Schmitt 2008","Fn_Lc",0.7244
+"lung","Human","Schmitt 2008","Fn_Lc",0.3
+"muscle","Human","Schmitt 2008","Fn_Lc",0.5394
+"placenta","Human","Httk estimate, various references needed; Lee 1972","Fn_Lc",0.6273
+"red blood cells","Human","Schmitt 2008","Fn_Lc",0.4
+"skin","Human","Schmitt 2008","Fn_Lc",0.3599
+"spleen","Human","Schmitt 2008","Fn_Lc",0.5341
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","Fn_Lc",0.92
+"adipose","Human","Schmitt 2008","Fn_PLc",0.05607
+"bone","Human","Schmitt 2008","Fn_PLc",0.11
+"brain","Human","Schmitt 2008","Fn_PLc",0.4588
+"gut","Human","Schmitt 2008","Fn_PLc",0.26
+"heart","Human","Schmitt 2008","Fn_PLc",0.07901
+"kidney","Human","Schmitt 2008","Fn_PLc",0.294
+"liver","Human","Schmitt 2008","Fn_PLc",0.2251
+"lung","Human","Schmitt 2008","Fn_PLc",0.56
+"muscle","Human","Schmitt 2008","Fn_PLc",0.3817
+"placenta","Human","Httk estimate, various references needed; Lee 1972","Fn_PLc",0.2987
+"red blood cells","Human","Schmitt 2008","Fn_PLc",0.5
+"skin","Human","Schmitt 2008","Fn_PLc",0.5019
+"spleen","Human","Schmitt 2008","Fn_PLc",0.393
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","Fn_PLc",0.064
+"adipose","Human","Schmitt 2008","Fa_PLc",0.007859
+"bone","Human","Schmitt 2008","Fa_PLc",0.04
+"brain","Human","Schmitt 2008","Fa_PLc",0.1678
+"gut","Human","Schmitt 2008","Fa_PLc",0.05
+"heart","Human","Schmitt 2008","Fa_PLc",0.0309
+"kidney","Human","Schmitt 2008","Fa_PLc",0.06853
+"liver","Human","Schmitt 2008","Fa_PLc",0.05051
+"lung","Human","Schmitt 2008","Fa_PLc",0.14
+"muscle","Human","Schmitt 2008","Fa_PLc",0.07884
+"placenta","Human","Httk estimate, various references needed; Lee 1972","Fa_PLc",0.0738
+"red blood cells","Human","Schmitt 2008","Fa_PLc",0.1
+"skin","Human","Schmitt 2008","Fa_PLc",0.1382
+"spleen","Human","Schmitt 2008","Fa_PLc",0.07287
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","Fa_PLc",0.014
+"adipose","Human","Schmitt 2008","pH",7.1
+"bone","Human","Schmitt 2008","pH",7
+"brain","Human","Schmitt 2008","pH",7.1
+"gut","Human","Schmitt 2008","pH",7
+"heart","Human","Schmitt 2008","pH",7.1
+"kidney","Human","Schmitt 2008","pH",7.22
+"liver","Human","Schmitt 2008","pH",7.23
+"lung","Human","Schmitt 2008","pH",6.6
+"muscle","Human","Schmitt 2008","pH",6.81
+"placenta","Human","Httk estimate, various references needed; Lee 1972","pH",7.32
+"red blood cells","Human","Schmitt 2008","pH",7.2
+"skin","Human","Schmitt 2008","pH",7
+"spleen","Human","Schmitt 2008","pH",7
+"thyroid","Human","Pilari et al. 2017; Chow et al. 1982","pH",7.3
+"adipose","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",0.916
+"bone","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.976
+"brain","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.035
+"gut","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.044
+"heart","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.03
+"kidney","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.05
+"liver","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.05
+"lung","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.05
+"muscle","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.041
+"placenta","Human","Del Nero (2002)","Density (g/cm^3)",1.02
+"red blood cells","Human","Sun and Sethu (2017)","Density (g/cm^3)",1.08
+"skin","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.117
+"spleen","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.054
+"thyroid","Human","EPA, Physiological Parameters Database for PBPK Modeling","Density (g/cm^3)",1.051
+"adipose","Human","ILSI-RSI 1994","Vol (L/kg)",0.2086
+"bone","Human","ILSI-RSI 1994","Vol (L/kg)",0.07231
+"brain","Human","ILSI-RSI 1994","Vol (L/kg)",0.01931
+"gut","Human","ILSI-RSI 1994","Vol (L/kg)",0.0158
+"heart","Human","ILSI-RSI 1994","Vol (L/kg)",0.004563
+"kidney","Human","ILSI-RSI 1994","Vol (L/kg)",0.00419
+"liver","Human","ILSI-RSI 1994","Vol (L/kg)",0.02448
+"lung","Human","ILSI-RSI 1994","Vol (L/kg)",0.007235
+"muscle","Human","ILSI-RSI 1994","Vol (L/kg)",0.3842
+"skin","Human","ILSI-RSI 1994","Vol (L/kg)",0.0332
+"spleen","Human","ILSI-RSI 1994","Vol (L/kg)",0.002467
+"thyroid","Human","ILSI-RSI 1994","Vol (L/kg)",3e-04
+"rest","Human","ILSI-RSI 1994","Vol (L/kg)",0.05182
+"adipose","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",10.74
+"bone","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",9.719
+"brain","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",28.93
+"gut","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",47.52
+"heart","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",9.917
+"kidney","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",51.24
+"liver","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",59.92
+"lung","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",5.785
+"muscle","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",30.99
+"skin","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",12.4
+"spleen","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",3.182
+"thyroid","Human","ILSI-RSI 1994","Flow (mL/min/kg^(3/4))",3.7
+"rest","Human","Davies and Morris 1993","Flow (mL/min/kg^(3/4))",4.19

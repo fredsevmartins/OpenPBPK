@@ -1,0 +1,54 @@
+{
+  "model": "minimal_pbpk",
+  "dosing": {
+    "dose": 100,
+    "route": "iv",
+    "interval": 24,
+    "n": 1,
+    "infusion": 0,
+    "end": 48,
+    "delta": 0.1
+  },
+  "solver": {
+    "rtol": 1e-08,
+    "atol": 1e-10
+  },
+  "physiology": {
+    "body_weight": 70,
+    "hematocrit": 0.44,
+    "cardiac_output": 335.9991,
+    "blood_volume": 5.3575,
+    "volumes": [1.7136, 0.2933, 26.894, 14.602, 1.3517, 1.106, 0.5064, 11.5262],
+    "flows": [18.0051, 74.4019, 44.9983, 15.5948, 42.0071, 69.0003, 71.9915],
+    "gfr": 7.4997,
+    "blood_arterial_fraction": 0.25,
+    "source": "httk 2.7.4; Davies & Morris 1993; ILSI-RSI 1994",
+    "applicability": "Reference adult human, 70 kg; not pediatric",
+    "assumptions": "Blood split 25% arterial/75% venous is illustrative; pulmonary flow equals cardiac output"
+  },
+  "compound": {
+    "name": "Illustrative compound",
+    "molecular_weight": 300,
+    "logP": 2,
+    "pKa": 7,
+    "fu": 0.1,
+    "BP": 1,
+    "K_liver": 2,
+    "K_kidney": 2,
+    "K_muscle": 1,
+    "K_adipose": 5,
+    "K_brain": 1,
+    "K_gut": 1,
+    "K_lung": 1,
+    "K_rest": 1,
+    "CLint": 10,
+    "CLrenal": 0,
+    "filtration": 1,
+    "ka": 1,
+    "fa": 1,
+    "fg": 1,
+    "solubility": null,
+    "provenance": "All values assumed illustrative; not measured or validated"
+  },
+  "versions": ["4.5.0", "2.0.1"]
+}

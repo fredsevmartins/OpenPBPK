@@ -1,0 +1,88 @@
+$PROB
+OpenPBPK whole amount-based PBPK. Units mg, L, h. See docs/equations.md.
+$PARAM
+V_art = 1.3393749999999998,
+V_ven = 4.0181249999999995,
+V_lung = 0.50645,
+V_liver = 1.7135999999999998,
+V_kidney = 0.2933,
+V_muscle = 26.894,
+V_adipose = 14.602,
+V_brain = 1.3517000000000001,
+V_gut = 1.106,
+V_rest = 11.5262,
+Q_CO = 335.9991161778097,
+Q_hepatic_artery = 18.005138464152296,
+Q_kidney = 74.40187862122285,
+Q_muscle = 44.99832588742576,
+Q_adipose = 15.594773153628678,
+Q_brain = 42.00714965870369,
+Q_gut = 69.00033708197716,
+Q_rest = 71.99151331069925,
+fu = 0.1,
+BP = 1,
+CLint = 10,
+CLrenal = 0,
+GFR = 7.499720981237627,
+ka = 1,
+fa = 1,
+fg = 1,
+K_lung = 1,
+K_liver = 2,
+K_kidney = 2,
+K_muscle = 1,
+K_adipose = 5,
+K_brain = 1,
+K_gut = 1,
+K_rest = 1
+$CMT
+ART VEN LUNG LIVER KIDNEY MUSCLE ADIPOSE BRAIN GUT REST DEPOT ELIM_H ELIM_R LOSS
+$ODE
+double c_art = ART/V_art;
+double c_ven = VEN/V_ven;
+double c_lung = LUNG/V_lung;
+double c_liver = LIVER/V_liver;
+double c_kidney = KIDNEY/V_kidney;
+double c_muscle = MUSCLE/V_muscle;
+double c_adipose = ADIPOSE/V_adipose;
+double c_brain = BRAIN/V_brain;
+double c_gut = GUT/V_gut;
+double c_rest = REST/V_rest;
+double b_lung = c_lung * BP/K_lung;
+double b_liver = c_liver * BP/K_liver;
+double b_kidney = c_kidney * BP/K_kidney;
+double b_muscle = c_muscle * BP/K_muscle;
+double b_adipose = c_adipose * BP/K_adipose;
+double b_brain = c_brain * BP/K_brain;
+double b_gut = c_gut * BP/K_gut;
+double b_rest = c_rest * BP/K_rest;
+double eh = fu * CLint * c_liver/K_liver;
+double er = (fu * GFR + CLrenal) * c_kidney/K_kidney;
+double absorb = ka*DEPOT*fa*fg;
+dxdt_VEN = Q_hepatic_artery*b_liver + Q_gut*b_liver + Q_kidney*b_kidney + Q_muscle*b_muscle + Q_adipose*b_adipose + Q_brain*b_brain + Q_rest*b_rest - Q_CO*c_ven;
+dxdt_LUNG = Q_CO*(c_ven-b_lung);
+dxdt_ART = Q_CO*(b_lung-c_art);
+dxdt_LIVER = Q_hepatic_artery*c_art + Q_gut*b_gut - (Q_hepatic_artery+Q_gut)*b_liver + absorb - eh;
+dxdt_KIDNEY = Q_kidney*(c_art-b_kidney) - er;
+dxdt_MUSCLE = Q_muscle*(c_art-b_muscle);
+dxdt_ADIPOSE = Q_adipose*(c_art-b_adipose);
+dxdt_BRAIN = Q_brain*(c_art-b_brain);
+dxdt_GUT = Q_gut*(c_art-b_gut);
+dxdt_REST = Q_rest*(c_art-b_rest);
+dxdt_DEPOT = -ka*DEPOT;
+dxdt_ELIM_H = eh;
+dxdt_ELIM_R = er;
+dxdt_LOSS = ka*DEPOT*(1-fa*fg);
+$TABLE
+double C_plasma = VEN/V_ven/BP;
+double C_lung = LUNG/V_lung;
+double C_liver = LIVER/V_liver;
+double C_kidney = KIDNEY/V_kidney;
+double C_muscle = MUSCLE/V_muscle;
+double C_adipose = ADIPOSE/V_adipose;
+double C_brain = BRAIN/V_brain;
+double C_gut = GUT/V_gut;
+double C_rest = REST/V_rest;
+double Mass = ART + VEN + LUNG + LIVER + KIDNEY + MUSCLE + ADIPOSE + BRAIN + GUT + REST + DEPOT + ELIM_H + ELIM_R + LOSS;
+$CAPTURE
+C_plasma C_lung C_liver C_kidney C_muscle C_adipose C_brain C_gut C_rest Mass

@@ -1,0 +1,3 @@
+# Executable mrgsolve source
+
+`minimal_pbpk.cpp` and `whole_pbpk.cpp` are the two compiled structures. Twelve named configurations are exposed through `openpbpk_list_models()`. Ten configurations are workflow aliases of whole-body equations, deliberately avoiding duplicate equations. C++ defaults match the sourced reference adult physiology and illustrative compound used by the R API; the public simulator explicitly sets current configured values before each run. Use the R API to retain provenance and dosing metadata. See installed help and docs/equations.md. Compilation outputs go to the session temporary directory, not the package source.

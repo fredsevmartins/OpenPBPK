@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite OpenPBPK and the scientific sources used in your analysis."
+title: "OpenPBPK: Reproducible PBPK simulation in R"
+authors:
+  - family-names: "Martins"
+    given-names: "Frederico"
+  - family-names: "OpenPBPK Contributors"
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/fredsevmartins/OpenPBPK"

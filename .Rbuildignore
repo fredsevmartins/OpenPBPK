@@ -1,0 +1,11 @@
+^renv\.lock$
+^\.git$
+^\.github$
+^reports$
+^docs$
+^renv$
+^renv.lock$
+^AGENTS\.md$
+^CITATION\.cff$
+^validation$
+^OpenPBPK.*\.(tar\.gz|Rcheck)$

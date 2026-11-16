@@ -1,0 +1,8 @@
+{
+  "name": "Illustrative compound",
+  "provenance": "assumed illustrative, not experimentally validated",
+  "units": {"molecular_weight":"g/mol", "CLint":"L/h", "CLrenal":"L/h", "ka":"1/h", "solubility":"mg/L", "fu":"fraction", "BP":"blood:plasma", "Kp":"tissue:plasma"},
+  "classification_options": ["observed", "literature-derived", "estimated", "assumed illustrative"],
+  "values": {"molecular_weight":300,"logP":2,"pKa":7,"fu":0.1,"BP":1,"CLint":10,"CLrenal":0,"ka":1,"fa":1,"fg":1,"solubility":null},
+  "note":"See openpbpk_compound() for full named Kp values. Metadata do not predict Kp, absorption or solubility."
+}

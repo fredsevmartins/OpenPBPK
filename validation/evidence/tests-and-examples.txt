@@ -1,0 +1,120 @@
+✔ | F W  S  OK | Context
+
+⠏ |          0 | api                                                            
+⠹ |          3 | api                                                            
+⠼ |          5 | api                                                            
+⠏ |         20 | api                                                            
+⠹ |         23 | api                                                            
+⠴ |         26 | api                                                            
+⠋ |         31 | api                                                            
+⠼ |         35 | api                                                            
+✔ |         39 | api
+
+⠏ |          0 | science                                                        
+⠸ |         24 | science                                                        
+⠴ |         36 | science                                                        
+⠧ |         48 | science                                                        
+⠋ |         51 | science                                                        
+⠙ |         52 | science                                                        
+⠙ |         92 | science                                                        
+✔ |        111 | science
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 1.8 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 150 ]
+Running examples/PBPK-001.R 
+Running examples/PBPK-002.R 
+Running examples/PBPK-003.R 
+Running examples/PBPK-004.R 
+Running examples/PBPK-005.R 
+Running examples/PBPK-006.R 
+Running examples/PBPK-007.R 
+  compartment      AUC     Cmax Tmax           units
+1    C_muscle 85.84699 2.268425  1.8 mg*h/L; mg/L; h
+Running examples/PBPK-008.R 
+  compartment      AUC     Cmax Tmax           units
+1   C_adipose 133.7165 3.504911  7.2 mg*h/L; mg/L; h
+Running examples/PBPK-009.R 
+  compartment      AUC     Cmax Tmax           units
+1     C_brain 138.7144 10.81644  0.1 mg*h/L; mg/L; h
+Running examples/PBPK-010.R 
+Running examples/PBPK-011.R 
+Running examples/PBPK-012.R 
+  CLint  extraction
+1     1 0.001148033
+2    10 0.011362929
+3   100 0.103086964
+4  1000 0.534743700
+Running examples/PBPK-013.R 
+Running examples/PBPK-014.R 
+      time   ELIM_H   ELIM_R
+2397 239.5 54.91640 41.24437
+2398 239.6 54.91934 41.24658
+2399 239.7 54.92229 41.24879
+2400 239.8 54.92522 41.25100
+2401 239.9 54.92816 41.25320
+2402 240.0 54.93109 41.25540
+Running examples/PBPK-015.R 
+  parameter sensitivity                                      method
+1     CLint  -0.1807442 Central finite difference elasticity of AUC
+2        fu  -0.3170690 Central finite difference elasticity of AUC
+Running examples/PBPK-016.R 
+Running examples/PBPK-017.R 
+Running examples/PBPK-018.R 
+Running examples/PBPK-019.R 
+   individual body_weight flow_scale     CLint
+1           1   121.19645  1.1020815  8.046096
+2           2    86.24008  0.9431158 10.901426
+3           3    43.92601  1.1174140  9.568376
+4           4    52.76519  0.9312597 14.919756
+5           5    61.14963  0.8754733  7.266267
+6           6    52.63654  1.2955659 10.314123
+7           7    56.77599  1.0835649 13.210039
+8           8    72.31492  0.8535975  9.076806
+9           9    71.28327  1.2999003 10.997985
+10         10    86.36534  0.7976378 10.222939
+11         11   100.29924  0.9808078 11.821679
+12         12    72.52810  1.2169476  6.829233
+Running examples/PBPK-020.R 
+Running examples/PBPK-021.R 
+   time  C_plasma
+2   0.0 0.0000000
+3   0.1 0.4017017
+4   0.2 0.6409919
+5   0.3 0.7872967
+6   0.4 0.8886705
+7   0.5 0.9632608
+8   0.6 1.0193737
+9   0.7 1.0617117
+10  0.8 1.0933875
+11  0.9 1.1166491
+Running examples/PBPK-022.R 
+Running examples/PBPK-023.R 
+  compartment      AUC     Cmax Tmax           units
+1    C_plasma 55.63177 24.88723    0 mg*h/L; mg/L; h
+Running examples/PBPK-024.R 
+  compartment      AUC     Cmax Tmax           units
+1    C_plasma 27.96645 1.154724 1.36 mg*h/L; mg/L; h
+Running examples/PBPK-025.R 
+[1] 0.03121048
+Running examples/PBPK-026.R 
+  parameter sensitivity                                      method
+1     CLint  -0.1807173 Central finite difference elasticity of AUC
+2        fu  -0.3169348 Central finite difference elasticity of AUC
+3 K_adipose  -0.3644230 Central finite difference elasticity of AUC
+Running examples/PBPK-027.R 
+  parameter sensitivity
+1     CLint  -0.4967009
+2        fu  -0.6231672
+3 K_adipose  -0.6814516
+                                                                  method
+1 Global Latin hypercube Spearman screening (not variance decomposition)
+2 Global Latin hypercube Spearman screening (not variance decomposition)
+3 Global Latin hypercube Spearman screening (not variance decomposition)
+Running examples/PBPK-028.R 
+Running examples/PBPK-029.R 
+Running examples/PBPK-030.R 
+[1] "/tmp/Rtmp9kyI1B/PBPK-030.Rmd"
+30 examples passed
+All model configurations compile; route mass/positivity/flow checks passed.

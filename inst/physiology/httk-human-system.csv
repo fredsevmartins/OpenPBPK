@@ -1,0 +1,19 @@
+"Parameter","Units","Human"
+"Total Body Water","ml/kg",600
+"Plasma Volume","ml/kg",42.86
+"Cardiac Output","ml/min/kg^(3/4)",231.4
+"Average BW","kg",70
+"Total Plasma Protein","g/ml",0.074
+"Plasma albumin","g/ml",0.0418
+"Plasma a-1-AGP","g/ml",0.0018
+"Hematocrit","fraction",0.44
+"Urine","ml/min/kg^(3/4)",0.04017
+"Bile","ml/min/kg^(3/4)",0.01004
+"GFR","ml/min/kg^(3/4)",5.165
+"Average Body Temperature","C",37
+"Plasma Effective Neutral Lipid Volume Fraction","unitless",0.0073
+"Plasma Protein Volume Fraction","unitless",0.06951
+"Pulmonary Ventilation Rate","l/h/kg^(3/4)",27.75
+"Alveolar Dead Space Fraction","unitless",0.33
+"Small Intestine Mean Residence Time","min",199.2
+"Small Intestine Radius","cm",1.75

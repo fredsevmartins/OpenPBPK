@@ -1,0 +1,12 @@
+*.so
+*.o
+*.dll
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+*.Rcheck/
+*.tar.gz
+reports/*.html
+reports/*.pdf

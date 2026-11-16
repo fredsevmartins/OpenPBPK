@@ -1,2 +1,59 @@
 # OpenPBPK
-Open-source PBPK modeling and simulation in R, powered by mrgsolve, with ready-to-run models and reproducible workflows. pbpk · pharmacokinetics · mrgsolve · r-package · pharmacometrics · drug-development · simulation · open-science
+
+Open-source PBPK modeling and simulation in R, powered by **mrgsolve**.
+
+OpenPBPK provides two executable ODE structures and twelve named model/workflow configurations. It supports IV bolus, infusion, first-order oral absorption, repeated dosing, adult physiology scenarios, tissue profiles, virtual populations, sensitivity screening, NCA, prediction evaluation, and reproducible reports.
+
+```r
+install.packages(c("mrgsolve", "ggplot2", "jsonlite"))
+# From a repository checkout, using an R installation with a C++ compiler:
+# R CMD INSTALL .
+library(OpenPBPK)
+model <- openpbpk_load_model("minimal_pbpk")
+result <- openpbpk_simulate(model, dose = 100, route = "iv", end = 48)
+openpbpk_plot(result)
+openpbpk_validate(result)
+```
+
+Install optional workflow packages with `install.packages(c("PKNCA", "deSolve", "lhs", "rmarkdown", "knitr", "testthat", "renv"))`. Model compilation requires a working C++ toolchain (Rtools on Windows, command-line tools on macOS, g++/make on Linux). Reports need Pandoc; PDF additionally needs LaTeX. No compiled model binaries are shipped.
+
+## Scientific scope
+
+The **minimal** model contains blood, liver, kidney, and remaining tissue. The **whole-body** model has arterial/venous blood, lung, liver, kidney, muscle, adipose, brain, gut, and remaining tissue. Both execute through mrgsolve. Ten further names configure documented applications of these two structures rather than claiming ten independent physiological theories.
+
+The reference adult physiology is transcribed from the human tables in **httk 2.7.4**, retaining row-level source references. All default compound values and the arterial blood fraction are explicitly illustrative. No experimental, clinical, pediatric, disease-specific or regulatory validation is claimed. Population variability is illustrative and independent; weight draws are explicitly truncated to 40–200 kg. Adult weight scaling is an explicitly labeled scenario. Metadata such as pKa and logP do not automatically generate partition coefficients. The renal model is simplified perfusion-limited filtration with optional intrinsic renal removal.
+
+See [equations, units, routing and assumptions](docs/equations.md), [physiology provenance](inst/physiology/README.md), [model cards](docs/models.md), [API guide](docs/api.md), and [validation evidence](validation/README.md).
+
+## Workflows
+
+```r
+model <- openpbpk_set_compound(model, fu = 0.2, CLint = 30,
+  provenance = "Illustrative scenario")
+oral <- openpbpk_simulate_oral(model, dose = 100)
+repeat_dose <- openpbpk_multiple_doses(model, dose = 100, n = 5, interval = 24)
+openpbpk_plot(repeat_dose, tissues = c("C_plasma", "C_liver", "C_kidney"))
+openpbpk_metrics(oral) # PKNCA: finite-horizon AUC, Cmax, Tmax
+openpbpk_report(oral, file = "reports/example.Rmd")
+```
+
+Time: h; dose/amount: mg; volume: L; flow/clearance: L/h; concentration: mg/L. Tissue partition coefficients are tissue:plasma ratios; BP converts blood and plasma explicitly. Whole-body plasma means **venous plasma**; minimal plasma means the single mixed blood pool divided by BP.
+
+## Tutorials and examples
+
+Start with [beginner](vignettes/beginner.Rmd), then [intermediate](vignettes/intermediate.Rmd) and [advanced](vignettes/advanced.Rmd). All [30 examples](examples/) run independently after installation: `source("examples/PBPK-001.R")`. Their matching guides are in `docs/examples/`. PBPK-025 uses **synthetic** observations to demonstrate comparison, not experimental validation.
+
+## Verification
+
+```sh
+R CMD build .
+R CMD INSTALL OpenPBPK_0.1.0.tar.gz
+Rscript -e 'testthat::test_local()'
+Rscript validation/run.R
+Rscript validation/examples.R
+R CMD check --no-manual OpenPBPK_0.1.0.tar.gz
+```
+
+Tests cover mass conservation, positivity, flow/volume accounting, dose proportionality, tolerance refinement, partition equilibrium, analytical well-stirred clearance/first pass, and an independent deSolve minimal model. GitHub Actions runs package checks, scientific tests and all examples. Passing these checks establishes numerical and structural evidence for the implemented equations, not predictive validity against experiments.
+
+GPL-3-or-later. Physiology data attribution and the upstream MIT notice are retained in `inst/physiology/`.
