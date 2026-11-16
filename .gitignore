@@ -12,3 +12,5 @@ reports/*.html
 reports/*.pdf
 
 Rplots.pdf
+
+validation/local-results/

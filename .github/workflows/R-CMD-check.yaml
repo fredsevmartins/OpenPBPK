@@ -1,5 +1,6 @@
 name: R package and scientific verification
-on: [push, pull_request, workflow_dispatch]
+# Optional hosted checks. Runs only when explicitly started in the Actions UI.
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:

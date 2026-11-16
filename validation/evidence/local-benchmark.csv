@@ -1,0 +1,3 @@
+"split","n_subjects","n_observations","RMSE","bias","AAFE"
+"calibration",6,66,1.03900263208784,-0.0503248765725478,1.19986643801965
+"held-out within-study",3,33,1.69049888740009,0.369919192555575,1.33355857323746

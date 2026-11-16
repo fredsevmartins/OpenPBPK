@@ -56,6 +56,12 @@ Time: h; dose/amount: mg; volume: L; flow/clearance: L/h; concentration: mg/L. T
 
 Start with [beginner](vignettes/beginner.Rmd), then [intermediate](vignettes/intermediate.Rmd) and [advanced](vignettes/advanced.Rmd). The original [30 examples](examples/) run independently after installation: `source("examples/PBPK-001.R")`. Their matching guides are in `docs/examples/`. PBPK-025 uses **synthetic** observations to demonstrate comparison, not experimental validation.
 
+## Local verification without GitHub Actions
+
+Run `Rscript validation/local.R` after installing the documented local prerequisites. This single command builds and installs the source distribution in a separate library, runs all scientific tests and 35 examples, evaluates the published case and runs R CMD check. Logs, a machine-readable summary and the installable archive are saved under `validation/local-results/` (excluded from Git). It uses your computer and does not invoke or consume GitHub Actions minutes.
+
+GitHub-hosted checks are optional and manual only (`workflow_dispatch`). Pushes and pull requests do not start them. Manually starting a hosted workflow may consume the account's Actions allowance or incur charges under its settings. Cross-platform results remain unverified until actually executed; local verification records the tested platform explicitly.
+
 ## Verification
 
 ```sh
@@ -67,6 +73,6 @@ Rscript validation/examples.R
 R CMD check --no-manual OpenPBPK_0.2.0.tar.gz
 ```
 
-Tests cover mass conservation, positivity, flow/volume accounting, dose proportionality, tolerance refinement, partition equilibrium, analytical well-stirred clearance/first pass, and independent deSolve minimal and whole-body references. GitHub Actions runs package checks, scientific tests and all examples. Passing these checks establishes numerical and structural evidence for the implemented equations, not predictive validity against experiments.
+Tests cover mass conservation, positivity, flow/volume accounting, dose proportionality, tolerance refinement, partition equilibrium, analytical well-stirred clearance/first pass, and independent deSolve minimal and whole-body references. The local verification command runs package checks, scientific tests and all examples; GitHub Actions offers an optional manual workflow. Passing these checks establishes numerical and structural evidence for the implemented equations, not predictive validity against experiments.
 
 GPL-3-or-later. Physiology data attribution and the upstream MIT notice are retained in `inst/physiology/`.
