@@ -143,6 +143,15 @@ openpbpk_parameters <- function(model) {
  ans[names(ans) %in% names(mrgsolve::param(model$engine))]
 }
 
+# Remove machine-precision rounding noise from calculated decimal times.
+# Observation times supplied by callers are left intact.
+.decimal_times <- function(times) {
+ rounded <- signif(times, 15)
+ close <- is.finite(times) & abs(times-rounded) <= .Machine$double.eps*abs(times)
+ times[close] <- rounded[close]
+ times
+}
+
 #' Simulate an amount-based PBPK model
 #' @export
 openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
@@ -151,7 +160,9 @@ openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
  for (nm in c("dose","infusion")) .scalar(get(nm),nm)
  for (nm in c("end","delta","interval","rtol","atol")) .scalar(get(nm),nm,strict=TRUE)
  .scalar(n,"n",1); if (n!=as.integer(n)) stop("n must be an integer")
- if ((n-1)*interval > end) stop("Last dose exceeds simulation end")
+ event_times <- (seq_len(n)-1)*interval
+ if (interval == signif(interval,15)) event_times <- .decimal_times(event_times)
+ if (event_times[n] > end) stop("Last dose exceeds simulation end")
  if (route=="oral" && infusion>0) stop("Oral infusion is unsupported")
  if (infusion>interval && n>1) stop("Overlapping infusions are unsupported")
  p <- model$physiology
@@ -166,25 +177,33 @@ openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
  engine <- mrgsolve::param(model$engine,pars)
  engine <- mrgsolve::update(engine,rtol=rtol,atol=atol)
  cmt <- if (route=="oral") "DEPOT" else if (model$structure=="minimal") "BLOOD" else "VEN"
- ev <- mrgsolve::ev(amt=dose, cmt=cmt, ii=interval, addl=n-1,
+ ev <- mrgsolve::ev(time=event_times, amt=dose, cmt=cmt,
                     rate=if(infusion>0) dose/infusion else 0)
  if(!is.null(times) && (!is.numeric(times) || any(!is.finite(times)) || any(times<0 | times>end))) stop("times must be finite within simulation interval")
  if(!is.logical(dense) || length(dense)!=1 || is.na(dense)) stop("dense must be TRUE or FALSE")
- extra <- c(0,end,times)
+ infusion_ends <- if(infusion>0) event_times+infusion else numeric()
+ if(interval == signif(interval,15) && infusion == signif(infusion,15))
+   infusion_ends <- .decimal_times(infusion_ends)
+ extra <- c(0,end,times,event_times,infusion_ends)
  if(dense) {
-   event_times <- seq(0,by=interval,length.out=n)
    # Dense output resolves fast blood mixing; integration remains adaptive LSODA.
-   offsets <- c(0,exp(seq(log(1e-5),log(min(1,interval/2)),length.out=80)))
+   offsets <- exp(seq(log(1e-5),log(min(1,interval/2)),length.out=80))
    extra <- c(extra,as.vector(outer(event_times,offsets,"+")),
-       event_times-1e-8,event_times+infusion,event_times+infusion-1e-8)
+       event_times-1e-8,infusion_ends-1e-8)
  }
- extra <- sort(unique(extra[extra>=0 & extra<=end]))
- grid <- mrgsolve::tgrid(start=0,end=end,delta=delta,add=extra)
- out <- mrgsolve::mrgsim_df(engine, events=ev, tgrid=grid)
- # Keep post-event values at duplicate times, including t=0.
- out <- out[!duplicated(out$time,fromLast=TRUE),,drop=FALSE]
+ grid <- seq(0,end,by=delta)
+ if(delta == signif(delta,15)) grid <- .decimal_times(grid)
+ grid <- c(grid,extra)
+ grid <- sort(unique(grid[grid>=0 & grid<=end]))
+ # Explicit doses precede coincident observations, including at the horizon.
+ out <- mrgsolve::mrgsim_df(engine, events=ev, tgrid=grid, recsort=3, obsonly=TRUE)
+ # mrgsolve may report the same integration time for adjacent observations
+ # within machine precision. Keep the requested observation labels in order.
+ if(nrow(out)!=length(grid)) stop("Simulation output does not match the observation grid")
+ out$time <- grid
  structure(list(data=out,model=model,dosing=list(dose=dose,route=route,interval=interval,n=n,
-   infusion=infusion,end=end,delta=delta,times=times,dense=dense),solver=list(rtol=rtol,atol=atol),
+   infusion=infusion,end=end,delta=delta,times=times,dense=dense),dosing_times=event_times,
+   solver=list(rtol=rtol,atol=atol),
    units=list(time="h",amount="mg",concentration="mg/L",exposure="mg*h/L"),
    variables=.variable_metadata(names(out)),
    versions=c(R=as.character(getRversion()),mrgsolve=as.character(utils::packageVersion("mrgsolve")))),class="openpbpk_result")

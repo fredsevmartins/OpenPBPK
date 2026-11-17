@@ -45,10 +45,12 @@ jobs:
         run: Rscript validation/extended.R
       - name: Install and test built distribution
         run: |
+          version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1,"Version"])')
+          export OPENPBPK_VERSION="$version"
           R CMD build .
           mkdir -p "$RUNNER_TEMP/distribution-library"
-          R CMD INSTALL --library="$RUNNER_TEMP/distribution-library" OpenPBPK_0.2.0.tar.gz
-          Rscript -e '.libPaths(c(file.path(Sys.getenv("RUNNER_TEMP"),"distribution-library"),.libPaths())); stopifnot(as.character(packageVersion("OpenPBPK"))=="0.2.0"); b<-OpenPBPK::openpbpk_benchmark(); stopifnot(nrow(b$metrics)==2)'
+          R CMD INSTALL --library="$RUNNER_TEMP/distribution-library" "OpenPBPK_${version}.tar.gz"
+          Rscript -e '.libPaths(c(file.path(Sys.getenv("RUNNER_TEMP"),"distribution-library"),.libPaths())); stopifnot(as.character(packageVersion("OpenPBPK"))==Sys.getenv("OPENPBPK_VERSION")); b<-OpenPBPK::openpbpk_benchmark(); stopifnot(nrow(b$metrics)==2)'
   clean-restore:
     runs-on: ubuntu-24.04
     env:

@@ -1,0 +1,27 @@
+{
+  "package": "OpenPBPK",
+  "version": "0.2.1",
+  "R": "4.5.0",
+  "platform": "x86_64-pc-linux-gnu",
+  "tests": {
+    "passed": 285,
+    "failed": 0,
+    "warnings": 0,
+    "skipped": 0
+  },
+  "examples": 35,
+  "package_check": "OK",
+  "github_actions_used": false,
+  "archive": "OpenPBPK_0.2.1.tar.gz",
+  "source_hashes": {
+    "DESCRIPTION": "40b1a8a9e150279e2a565bf3f3e7f75f",
+    "R/analysis.R": "89cafa020cce0ab527ead921ad540689",
+    "R/benchmark.R": "cc0d32fde29417e67e0aff5f40453183",
+    "R/core.R": "4220ac3604e84b1ad1fc0c9876e9c8fb",
+    "R/globals.R": "d82701e3cba660887a6f899dca8d7670",
+    "R/metadata.R": "87155113d72506366f9bdc071bb4ca8f",
+    "R/workflows.R": "9b41834b08e427e3caee3dd5e359ac81",
+    "inst/models/minimal_pbpk.cpp": "255f0e523029a5800180b4fc24d3aac8",
+    "inst/models/whole_pbpk.cpp": "2ba2ebf57ae8b5ee243c92e765e7006d"
+  }
+}

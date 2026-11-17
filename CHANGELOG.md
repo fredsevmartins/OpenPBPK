@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Simulations include every administration and in-range infusion end even with sparse output. Concentrations at an administration time reflect the post-dose state. Mass accounting uses the recorded dose times.
+- Prediction evaluation now obtains mrgsolve output at the observation times. A sample taken immediately before an IV bolus can be labeled `dose_side = "pre"`. This also allows paired trough and post-dose samples with the same recorded time.
+
 ## 0.2.0 — unreleased
 
 Added a single-command local verification path and made hosted Actions manual only, so publication and package use do not depend on Actions billing.

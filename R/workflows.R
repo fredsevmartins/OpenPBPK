@@ -24,15 +24,52 @@ openpbpk_metrics <- function(result, compartment="C_plasma", method=c("ode","nca
 #' Compare predictions with observed data in h and mg/L
 #' @export
 openpbpk_evaluate <- function(result, observed, compartment="C_plasma") {
- if(!all(c("time","concentration")%in%names(observed))) stop("Observed data need time and concentration")
- if(!nrow(observed) || any(!is.finite(as.matrix(observed[c("time","concentration")])))) stop("Finite observed data required")
- if(any(observed$concentration<0)) stop("Negative observed concentration")
- .concentration(result,compartment)
- pred <- stats::approx(result$data$time,result$data[[compartment]],xout=observed$time,rule=1)$y
- if(anyNA(pred)) stop("Observed times outside simulation range")
- d <- data.frame(observed,predicted=pred,residual=observed$concentration-pred)
- structure(list(data=d,RMSE=sqrt(mean(d$residual^2)),bias=mean(d$residual),
-  model=result$model$name,units="h and mg/L",status="Comparison only; evidence quality must be assessed separately"),class="openpbpk_evaluation")
+ if (!inherits(result, "openpbpk_result")) stop("Supply an OpenPBPK simulation result")
+ required <- c("time", "concentration")
+ if (!is.data.frame(observed) || !all(required %in% names(observed)) || !nrow(observed))
+   stop("Observed data need time and concentration")
+ for (column in required) {
+   x <- observed[[column]]
+   if (!is.numeric(x) || !is.null(dim(x)) || any(!is.finite(x)))
+     stop("Observed ", column, " must contain finite numeric values")
+ }
+ if (any(observed$concentration < 0)) stop("Negative observed concentration")
+ .concentration(result, compartment)
+ times <- observed$time
+ if (any(times < 0 | times > result$dosing$end)) stop("Observed times outside simulation range")
+ side <- observed$dose_side
+ if (!is.null(side) && any(!side %in% c("pre", "post")))
+   stop("dose_side must contain 'pre' or 'post'")
+
+ rows <- match(times, result$data$time)
+ # Older repeated-dose results lack an explicit schedule and may contain pre-dose
+ # output at an event. Replay those runs even when their output times match.
+ if (anyNA(rows) || (is.null(result$dosing_times) && result$dosing$n > 1L)) {
+   dosing <- result$dosing
+   dosing$times <- sort(unique(times))
+   dosing$dense <- FALSE
+   dosing$delta <- dosing$end
+   model <- result$model
+   # A serialized result can refer to a compiled library from a past R session.
+   model$engine <- openpbpk_load_model(model$name)$engine
+   result <- do.call(openpbpk_simulate, c(list(model=model), dosing, result$solver))
+   rows <- match(times, result$data$time)
+   if (anyNA(rows)) stop("Solver did not return all requested observation times")
+ }
+ predicted <- result$data[[compartment]][rows]
+ if (any(side == "pre") && result$dosing$route == "iv" &&
+     result$dosing$infusion == 0 && compartment == "C_plasma") {
+   schedule <- result$dosing_times
+   if (is.null(schedule)) schedule <- 0 # Legacy single-dose result
+   pre <- side == "pre" & times %in% schedule
+   pars <- openpbpk_parameters(result$model)
+   volume <- if (result$model$structure == "minimal") pars$V_blood else pars$V_ven
+   predicted[pre] <- predicted[pre] - result$dosing$dose / volume / pars$BP
+ }
+ d <- data.frame(observed, predicted=predicted, residual=observed$concentration-predicted)
+ structure(list(data=d, RMSE=sqrt(mean(d$residual^2)), bias=mean(d$residual),
+   model=result$model$name, units="h and mg/L",
+   status="Comparison only; evidence quality must be assessed separately"), class="openpbpk_evaluation")
 }
 
 #' Combine named model or scenario predictions
@@ -98,11 +135,14 @@ openpbpk_plot <- function(result, tissues="C_plasma", log=FALSE,
 openpbpk_validate <- function(result, tolerance=1e-5) {
  .scalar(tolerance,"tolerance",strict=TRUE)
  d <- result$data; cfg <- result$dosing
- input <- vapply(d$time,function(t) {
-   times <- seq(0,by=cfg$interval,length.out=cfg$n)
-   if(cfg$infusion>0) sum(pmin(pmax((t-times)/cfg$infusion,0),1))*cfg$dose
-   else sum(times<=t+1e-9)*cfg$dose
- },numeric(1))
+ times <- result$dosing_times
+ if(is.null(times)) times <- seq(0,by=cfg$interval,length.out=cfg$n)
+ input <- if(cfg$infusion>0) {
+   vapply(d$time,function(t) sum(pmin(pmax((t-times)/cfg$infusion,0),1)),numeric(1))
+ } else {
+   findInterval(d$time,times)
+ }
+ input <- input*cfg$dose
  states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","ELIM_H","ELIM_R","LOSS"),names(d))
  err <- max(abs(d$Mass-input))
  p <- result$model$physiology

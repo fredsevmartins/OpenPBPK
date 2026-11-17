@@ -1,4 +1,8 @@
-# Release status — 0.2.0
+# Release status — 0.2.1
+
+Both PBPK structures compiled on Linux (R 4.5.0). All 285 assertions and 35 examples passed. R CMD check completed with status OK. The observed-data benchmark reproduced the frozen theophylline predictions. Hosted checks are manual. The evidence for this update covers Linux and the scientific limits of the single-study benchmark still apply. [Local verification](../validation/evidence/local-0.2.1.json)
+
+## Previous verification — 0.2.0
 
 Executed locally:
 

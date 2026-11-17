@@ -26,7 +26,7 @@ openpbpk_benchmark <- function(case="theophylline", refit=FALSE, output_dir=NULL
    s<-openpbpk_simulate_oral(m,dose=d$Dose[1]*d$Wt[1],end=max(d$Time),
       delta=max(d$Time),times=d$Time,dense=FALSE)
    data.frame(subject=id,time=d$Time,concentration=d$conc,
-      predicted=stats::approx(s$data$time,s$data$C_plasma,xout=d$Time)$y)
+      predicted=s$data$C_plasma[match(d$Time,s$data$time)])
   }))
  }
  optimization<-NULL

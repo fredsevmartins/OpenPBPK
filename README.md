@@ -66,11 +66,11 @@ GitHub-hosted checks are optional and manual only (`workflow_dispatch`). Pushes 
 
 ```sh
 R CMD build .
-R CMD INSTALL OpenPBPK_0.2.0.tar.gz
+R CMD INSTALL OpenPBPK_0.2.1.tar.gz
 Rscript -e 'testthat::test_local()'
 Rscript validation/run.R
 Rscript validation/examples.R
-R CMD check --no-manual OpenPBPK_0.2.0.tar.gz
+R CMD check --no-manual OpenPBPK_0.2.1.tar.gz
 ```
 
 Tests cover mass conservation, positivity, flow/volume accounting, dose proportionality, tolerance refinement, partition equilibrium, analytical well-stirred clearance/first pass, and independent deSolve minimal and whole-body references. The local verification command runs package checks, scientific tests and all examples; GitHub Actions offers an optional manual workflow. Passing these checks establishes numerical and structural evidence for the implemented equations, not predictive validity against experiments.

@@ -1,3 +1,11 @@
+# Verification for 0.2.1
+
+On Linux with R 4.5.0, the local build, isolated installation, 285 assertions, 35 examples and R CMD check passed. The suite exercised off-grid dosing, infusion completion, decimal dosing intervals, exact sampling times and paired pre/post IV bolus samples. The frozen theophylline case reproduced its predictions. A separate R session also replayed a serialized 0.2.0 repeated-dose result at a new observation time and reproduced the 0.2.1 predictions.
+
+See the [verification summary](evidence/local-0.2.1.json) and [R CMD check log](evidence/package-check-0.2.1.log). Reproduce with `Rscript validation/local.R` from the checkout.
+
+## Previous versions
+
 Fresh-library update: all 106 pinned package versions were verified locally; package installation, model compilation, the published benchmark and the complete 244-assertion suite passed in the restored environment. See evidence/restore-0.2.txt, evidence/restored-library-0.2.txt and evidence/restored-tests-0.2.txt. Hosted jobs were prevented from starting by an account-level runner restriction; evidence/hosted-ci-0.2.json records the attempt.
 
 # Verification update — 0.2.0
