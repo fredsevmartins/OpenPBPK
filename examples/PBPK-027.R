@@ -1,6 +1,6 @@
 # PBPK-027 — Global sensitivity analysis
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 model <- openpbpk_load_model("sensitivity_analysis")
 # Global LHS rank-correlation screening, not Sobol indices.

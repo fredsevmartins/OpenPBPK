@@ -1,6 +1,6 @@
 # PBPK-013 — Renal clearance
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 model <- openpbpk_load_model("renal_clearance")
 model <- openpbpk_set_compound(model,CLint=0,filtration=1,CLrenal=0)

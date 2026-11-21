@@ -1,6 +1,6 @@
 # PBPK-023 — AUC prediction
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 model <- openpbpk_load_model("whole_body")
 result <- openpbpk_simulate(model,end=240,delta=.02)

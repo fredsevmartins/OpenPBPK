@@ -1,0 +1,37 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "DejaVu Sans, sans-serif"
+    fontSize: "18px"
+    lineColor: "#617083"
+    primaryTextColor: "#172638"
+  flowchart:
+    curve: linear
+    nodeSpacing: 32
+    rankSpacing: 36
+    htmlLabels: false
+    wrappingWidth: 235
+---
+flowchart TB
+    choice["Choose a workflow"]
+    case["Theophylline benchmark"]
+    run["Illustrative simulation"]
+    review["Review the benchmark<br/>Profiles and fit metrics"]
+    outputs["Review the simulation<br/>Profile, checks and scenario.json"]
+    replay["Replay one scenario"]
+    comparison["Compare two scenarios<br/>Shared exposure window"]
+
+    choice --> case & run
+    case --> review
+    run --> outputs
+    outputs --> replay & comparison
+
+    classDef start fill:#172638,stroke:#172638,color:#FFFFFF,font-weight:bold
+    classDef benchmark fill:#F3F5F8,stroke:#64748B,color:#172638
+    classDef simulation fill:#E9F4F8,stroke:#246F87,color:#123D50
+    classDef output fill:#FFFFFF,stroke:#A3ADB9,color:#172638
+    class choice start
+    class case benchmark
+    class run,outputs simulation
+    class review,replay,comparison output

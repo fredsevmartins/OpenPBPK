@@ -1,6 +1,6 @@
 # PBPK-012 — Hepatic extraction ratio
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 model <- openpbpk_load_model("hepatic_clearance")
 p <- openpbpk_parameters(model)

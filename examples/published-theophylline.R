@@ -1,3 +1,4 @@
+# Compound: theophylline. The benchmark uses study observations and an apparent fitted parameter set.
 library(OpenPBPK)
 b <- openpbpk_benchmark()
 print(b$metrics)

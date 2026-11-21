@@ -1,3 +1,4 @@
+# Compound: OpenPBPK illustrative defaults. See docs/inputs.md.
 library(OpenPBPK)
 m <- openpbpk_load_model("whole_body")
 coarse <- openpbpk_simulate_iv(m,delta=.1,dense=FALSE)

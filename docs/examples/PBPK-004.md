@@ -1,11 +1,13 @@
 # PBPK-004: Oral administration
 
-Run `source("examples/PBPK-004.R")` from the repository after installation.
+Run `source("examples/PBPK-004.R")` after installation. The first profile uses
+the built-in illustrative compound, with a molecular weight of 300 g/mol.
+The second uses a hypothetical 350 g/mol compound with explicit changes to
+binding, clearance, liver partition and oral absorption. Both get the same
+100 mg oral dose.
 
-Purpose: demonstrate oral administration using the documented perfusion-limited equations.
-
-Inputs: reference 70 kg adult physiology and hypothetical compound, dose in mg, time in h, concentration in mg/L. Scenario changes appear explicitly in the script.
-
-Output: the script prints concentration plots, exposure metrics, or workflow-specific results. It runs independently, with no earlier example required.
-
-Interpretation: numerical demonstrations do not establish experimental or clinical predictive validity. See [equations](../equations.md) and the script for model assumptions.
+Edit the `openpbpk_set_compound()` call to supply another input set.
+The printed provenance shows that molecular weight is recorded as metadata,
+while `ka` (1/h), `fa` and `fg` affect oral input. The plot compares the two
+concentration profiles. Use the [input guide](../inputs.md#set-oral-absorption-inputs)
+to distinguish absorption inputs from permeability measurements.

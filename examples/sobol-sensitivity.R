@@ -1,3 +1,4 @@
+# Compound: OpenPBPK illustrative defaults. See docs/inputs.md.
 library(OpenPBPK)
 m <- openpbpk_load_model("whole_body")
 # Independent uniform input bounds; small demonstration, not final index precision.

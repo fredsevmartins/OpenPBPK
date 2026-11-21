@@ -1,3 +1,4 @@
+# Compound: OpenPBPK illustrative defaults. See docs/inputs.md.
 library(OpenPBPK)
 print(openpbpk_list_structures())
 protocol <- openpbpk_protocol(dose=100,route="oral",n=3,interval=8)

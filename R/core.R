@@ -206,7 +206,7 @@ openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
    solver=list(rtol=rtol,atol=atol),
    units=list(time="h",amount="mg",concentration="mg/L",exposure="mg*h/L"),
    variables=.variable_metadata(names(out)),
-   versions=c(R=as.character(getRversion()),mrgsolve=as.character(utils::packageVersion("mrgsolve")))),class="openpbpk_result")
+   versions=unlist(.scenario_versions())),class="openpbpk_result")
 }
 
 #' Simulate IV bolus or constant-rate infusion

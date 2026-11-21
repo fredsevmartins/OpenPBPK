@@ -1,3 +1,4 @@
+# Compound: OpenPBPK illustrative defaults. See docs/inputs.md.
 library(OpenPBPK)
 m <- openpbpk_load_model("whole_body")
 v <- c(body_weight=.15,CLint=.25,fu=.1)

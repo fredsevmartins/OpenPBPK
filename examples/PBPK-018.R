@@ -1,8 +1,14 @@
 # PBPK-018 — Body-weight scaling
-# Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults. See docs/inputs.md.
 library(OpenPBPK)
+
 model <- openpbpk_load_model("physiological_scenarios")
-a <- openpbpk_simulate(model)
-b <- openpbpk_simulate(openpbpk_set_physiology(model,body_weight=100))
-print(openpbpk_plot(openpbpk_compare(adult70kg=a,adult100kg=b)))
+# Change weight_kg to explore another adult within 40–200 kg.
+weight_kg <- 100
+scaled <- openpbpk_set_physiology(model, body_weight = weight_kg)
+
+# A fixed dose in mg isolates the change in physiology.
+dose_mg <- 100
+a <- openpbpk_simulate_iv(model, dose = dose_mg)
+b <- openpbpk_simulate_iv(scaled, dose = dose_mg)
+print(openpbpk_plot(openpbpk_compare(reference = a, scaled = b)))

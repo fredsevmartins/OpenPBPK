@@ -1,6 +1,6 @@
 # PBPK-029 — Model comparison
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 minimal <- openpbpk_simulate(openpbpk_load_model("minimal_pbpk"))
 whole <- openpbpk_simulate(openpbpk_load_model("whole_body"))

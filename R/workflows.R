@@ -2,23 +2,104 @@
 
 #' Exposure metrics with ODE-integrated AUC and independent NCA diagnostics
 #' @export
-openpbpk_metrics <- function(result, compartment="C_plasma", method=c("ode","nca"), tolerance=0.01, warn=FALSE) {
- .concentration(result,compartment);method<-match.arg(method);.scalar(tolerance,"tolerance",strict=TRUE)
- d<-result$data;aux<-toupper(sub("^C_","AUC_",compartment))
- if(!aux%in%names(d)) stop("Result lacks ODE exposure states; resimulate with OpenPBPK >=0.2.0")
- exact<-tail(d[[aux]],1)-head(d[[aux]],1)
- nca<-NA_real_
- if(requireNamespace("PKNCA",quietly=TRUE))
-  nca<-as.numeric(PKNCA::pk.calc.auc(d[[compartment]],d$time,interval=range(d$time),options=list(auc.method="linear")))
- else if(method=="nca") stop("Install PKNCA")
- discrepancy<-if(is.na(nca)) NA_real_ else abs(nca-exact)/max(abs(exact),.Machine$double.eps)
- if(isTRUE(warn) && !is.na(discrepancy) && discrepancy>tolerance)
-  warning("Sampled NCA AUC has not converged to the ODE integral; refine output times",call.=FALSE)
+openpbpk_metrics <- function(result, compartment="C_plasma", method=c("ode","nca"),
+                             tolerance=0.01, warn=FALSE, window=NULL) {
+ .concentration(result,compartment)
+ method <- match.arg(method)
+ .scalar(tolerance,"tolerance",strict=TRUE)
+ d <- result$data
+ aux <- toupper(sub("^C_","AUC_",compartment))
+ if (!aux %in% names(d)) stop("Result lacks ODE exposure states; resimulate with OpenPBPK >=0.2.0")
+
+ explicit_window <- !is.null(window)
+ if (explicit_window) {
+   .check_window(window, range(d$time))
+   if (!all(window %in% d$time) || (is.null(result$dosing_times) && result$dosing$n > 1L))
+     result <- .replay_result(result, c(result$dosing$times, window))
+   d <- result$data[result$data$time >= window[1] & result$data$time <= window[2], ]
+ } else {
+   window <- range(d$time)
+ }
+ exact <- tail(d[[aux]],1) - head(d[[aux]],1)
+ concentrations <- d[[compartment]]
+ # A bolus changes central plasma instantly. End each NCA segment on the
+ # pre-dose side and begin the next with the post-dose concentration.
+ schedule <- result$dosing_times
+ if (is.null(schedule)) schedule <- 0
+ jumps <- integer()
+ if (explicit_window && compartment == "C_plasma" &&
+     result$dosing$route == "iv" && result$dosing$infusion == 0 && result$dosing$dose > 0) {
+   jumps <- which(d$time > window[1] & d$time %in% schedule)
+ }
+ pre <- concentrations[jumps]
+ if (length(jumps)) pre <- pmax(0, pre - .bolus_plasma_increment(result))
+ ends <- c(jumps[jumps < nrow(d)], nrow(d))
+ starts <- c(1L, head(ends, -1))
+ peak_values <- concentrations
+ if (nrow(d) %in% jumps) peak_values[nrow(d)] <- tail(pre, 1)
+ # Interior pre-dose concentrations cannot exceed the corresponding post-dose values.
+ peak <- which.max(peak_values)
+ peak_side <- if (peak == nrow(d) && peak %in% jumps) "pre" else "as sampled"
+ if (peak_side != "pre" && compartment == "C_plasma" &&
+     result$dosing$route == "iv" && result$dosing$infusion == 0 &&
+     result$dosing$dose > 0 && d$time[peak] %in% schedule) peak_side <- "post"
+
+ nca <- NA_real_
+ if (requireNamespace("PKNCA",quietly=TRUE)) {
+   nca <- sum(vapply(seq_along(ends), function(i) {
+     rows <- seq.int(starts[i], ends[i])
+     values <- concentrations[rows]
+     j <- match(ends[i], jumps)
+     if (!is.na(j)) values[length(values)] <- pre[j]
+     as.numeric(PKNCA::pk.calc.auc(values,d$time[rows],interval=range(d$time[rows]),
+                                    options=list(auc.method="linear")))
+   }, numeric(1)))
+ } else if (method=="nca") stop("Install PKNCA")
+ discrepancy <- if (is.na(nca)) NA_real_ else abs(nca-exact)/max(abs(exact),.Machine$double.eps)
+ if (isTRUE(warn) && !is.na(discrepancy) && discrepancy>tolerance)
+   warning("Sampled NCA AUC has not converged to the ODE integral; refine output times",call.=FALSE)
  data.frame(compartment=compartment,AUC=if(method=="ode") exact else nca,
-  Cmax=max(d[[compartment]]),Tmax=d$time[which.max(d[[compartment]])],
+  Cmax=peak_values[peak],Tmax=d$time[peak],
   AUC_ode=exact,AUC_nca=nca,relative_discrepancy=discrepancy,
   nca_converged=if(is.na(discrepancy)) NA else discrepancy<=tolerance,
-  method=method,peak_method="Maximum over output times; not an exact extremum",units="mg*h/L; mg/L; h")
+  method=method,peak_method="Maximum over output times; not an exact extremum",units="mg*h/L; mg/L; h",
+  window_start_h=window[1],window_end_h=window[2],peak_side=peak_side)
+}
+
+.check_window <- function(window, limits) {
+ if (!is.numeric(window) || length(window) != 2L || any(!is.finite(window)) ||
+     window[1] >= window[2] || window[1] < limits[1] || window[2] > limits[2])
+   stop("window must contain two increasing times in h within the simulation range")
+}
+
+.replay_result <- function(result, times, dense=result$dosing$dense, delta=result$dosing$delta) {
+ dosing <- result$dosing
+ dosing$times <- sort(unique(times))
+ dosing$dense <- dense
+ dosing$delta <- delta
+ model <- result$model
+ model$engine <- openpbpk_load_model(model$name)$engine
+ do.call(openpbpk_simulate, c(list(model=model), dosing, result$solver))
+}
+
+.bolus_plasma_increment <- function(result) {
+ pars <- openpbpk_parameters(result$model)
+ volume <- if (result$model$structure == "minimal") pars$V_blood else pars$V_ven
+ result$dosing$dose / volume / pars$BP
+}
+
+#' Compare metrics over a common exposure window
+#' @export
+openpbpk_compare_metrics <- function(results, window, ...) {
+ labels <- names(results)
+ if (!is.list(results) || !length(results) ||
+     any(!vapply(results,inherits,logical(1),"openpbpk_result")) ||
+     is.null(labels) || anyNA(labels) || any(!nzchar(labels)) || anyDuplicated(labels))
+   stop("Supply a named list of simulation results with unique scenario names")
+ if (missing(window) || is.null(window)) stop("Supply a shared window in h")
+ do.call(rbind, lapply(seq_along(results), function(i) {
+   data.frame(scenario=labels[i], openpbpk_metrics(results[[i]], window=window, ...))
+ }))
 }
 
 #' Compare predictions with observed data in h and mg/L
@@ -45,14 +126,7 @@ openpbpk_evaluate <- function(result, observed, compartment="C_plasma") {
  # Older repeated-dose results lack an explicit schedule and may contain pre-dose
  # output at an event. Replay those runs even when their output times match.
  if (anyNA(rows) || (is.null(result$dosing_times) && result$dosing$n > 1L)) {
-   dosing <- result$dosing
-   dosing$times <- sort(unique(times))
-   dosing$dense <- FALSE
-   dosing$delta <- dosing$end
-   model <- result$model
-   # A serialized result can refer to a compiled library from a past R session.
-   model$engine <- openpbpk_load_model(model$name)$engine
-   result <- do.call(openpbpk_simulate, c(list(model=model), dosing, result$solver))
+   result <- .replay_result(result, times, dense=FALSE, delta=result$dosing$end)
    rows <- match(times, result$data$time)
    if (anyNA(rows)) stop("Solver did not return all requested observation times")
  }
@@ -62,9 +136,7 @@ openpbpk_evaluate <- function(result, observed, compartment="C_plasma") {
    schedule <- result$dosing_times
    if (is.null(schedule)) schedule <- 0 # Legacy single-dose result
    pre <- side == "pre" & times %in% schedule
-   pars <- openpbpk_parameters(result$model)
-   volume <- if (result$model$structure == "minimal") pars$V_blood else pars$V_ven
-   predicted[pre] <- predicted[pre] - result$dosing$dose / volume / pars$BP
+   predicted[pre] <- predicted[pre] - .bolus_plasma_increment(result)
  }
  d <- data.frame(observed, predicted=predicted, residual=observed$concentration-predicted)
  structure(list(data=d, RMSE=sqrt(mean(d$residual^2)), bias=mean(d$residual),

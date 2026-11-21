@@ -1,11 +1,11 @@
 # PBPK-018: Body-weight scaling
 
-Run `source("examples/PBPK-018.R")` from the repository after installation.
+Run `source("examples/PBPK-018.R")` after installation. The script compares
+the package's 70 kg reference adult with an illustrative 100 kg adult
+scenario. Both use the default illustrative compound and a fixed 100 mg IV
+dose. The plot shows plasma concentration for both scenarios.
 
-Purpose: demonstrate body-weight scaling using the documented perfusion-limited equations.
-
-Inputs: reference 70 kg adult physiology and hypothetical compound, dose in mg, time in h, concentration in mg/L. Scenario changes appear explicitly in the script.
-
-Output: the script prints concentration plots, exposure metrics, or workflow-specific results. It runs independently, with no earlier example required.
-
-Interpretation: numerical demonstrations do not establish experimental or clinical predictive validity. See [equations](../equations.md) and the script for model assumptions.
+Edit `weight_kg` to vary the adult body weight within 40–200 kg. Edit
+`dose_mg` to change the fixed dose. To compare the same dose per kg, compute
+the absolute dose separately for each weight before simulating.
+[Body-weight and dose inputs](../inputs.md#change-adult-body-weight)

@@ -1,6 +1,6 @@
 # PBPK-007 — Muscle distribution
 # Run after installing OpenPBPK; mg, L, h.
-# Reference adult human, illustrative compound; no clinical validation.
+# Compound: OpenPBPK illustrative defaults unless overridden below. See docs/inputs.md.
 library(OpenPBPK)
 model <- openpbpk_load_model("tissue_distribution")
 base <- openpbpk_simulate(model)
