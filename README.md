@@ -4,6 +4,8 @@ Open-source physiologically based pharmacokinetic (PBPK) simulation in R for exp
 
 [Install OpenPBPK](docs/installation.md) · [Follow a workflow](docs/workflows.md) · [Read the outputs](docs/outputs.md) · [R API](docs/api.md)
 
+![OpenPBPK workflow. Define the compound, physiology, and dose, then simulate with mrgsolve. Verify and export profiles, metrics, and scenario.json for replay or exposure comparison.](docs/figures/openpbpk-workflow.png)
+
 ## Quick start
 
 From a checkout with R and a [working C++ toolchain](docs/installation.md#requirements), install OpenPBPK and run the included observed-data benchmark.
