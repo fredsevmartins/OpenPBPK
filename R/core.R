@@ -117,7 +117,8 @@ openpbpk_set_physiology <- function(model, body_weight=NULL, flow_scale=1, gfr_s
  if(flow_scale!=1) transformed <- union(transformed,c("cardiac_output",paste0("Q_",names(p$flows))))
  if(gfr_scale!=1) transformed <- union(transformed,"gfr")
  p$transformed_parameters <- transformed
- p$scenario <- list(body_weight=p$body_weight,flow_scale=flow_scale,gfr_scale=gfr_scale)
+ p$scenario <- utils::modifyList(if(is.null(p$scenario)) list() else p$scenario,
+   list(body_weight=p$body_weight,flow_scale=flow_scale,gfr_scale=gfr_scale))
  p$assumptions <- paste(p$assumptions,"Adult volume-linear and flow-allometric scenario scaling; not disease validation")
  model$physiology <- p; model
 }

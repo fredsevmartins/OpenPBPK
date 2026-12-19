@@ -63,3 +63,16 @@ m <- do.call(openpbpk_set_compound, c(list(model=m, CLint=s$CLint_L_h,
     classification="estimated", provenance="Illustrative Rodgers-Rowland and microsomes"), k))
 openpbpk_vss(m)
 ~~~
+
+### Adult organ scenarios
+
+Apply weight and global flow scaling first, then set absolute effective volumes (L) and systemic flows (L/h). Example with illustrative assumptions only.
+
+~~~r
+m <- openpbpk_load_model("whole_body")
+m <- openpbpk_set_organs(m, volumes_L=c(liver=1.9, kidney=0.32),
+   flows_L_h=c(hepatic_artery=20, gut=68), source="Exploratory hypothesis")
+openpbpk_parameters(m)
+~~~
+
+Rest absorbs the difference to preserve total effective tissue volume and cardiac output. Blood volume and GFR are independent. Whole-body hepatic inflow combines arterial and gut flow. Pulmonary flow equals cardiac output. In minimal_pbpk only liver and kidney are editable and liver flow is total. The model preserves relative shares within pooled compartments. See help(openpbpk_set_organs). These scenarios are not clinically validated.

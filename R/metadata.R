@@ -37,9 +37,14 @@ openpbpk_provenance <- function(model, scope=c("compound","physiology")) {
    stats::setNames(p$volumes,paste0("V_",names(p$volumes))),stats::setNames(p$flows,paste0("Q_",names(p$flows))))
  units <- ifelse(grepl("^V_|blood_volume",names(values)),"L",ifelse(grepl("^Q_|cardiac_output|gfr",names(values)),"L/h",ifelse(names(values)=="body_weight","kg","1")))
  assumption <- names(values)=="blood_arterial_fraction"
+ sources <- ifelse(assumption,"Illustrative arterial blood allocation",paste(p$source,p$assumptions))
+ for (edit in p$scenario$organ_edits) {
+   idx <- names(values) %in% unlist(edit$affected)
+   sources[idx] <- paste("Organ scenario including residual redistribution",edit$source,p$assumptions)
+ }
  data.frame(parameter=names(values),value=unname(values),unit=units,
    classification=ifelse(assumption,"assumed illustrative",ifelse(names(values)%in%p$transformed_parameters,"estimated","literature-derived")),
-   source=ifelse(assumption,"Illustrative arterial blood allocation",paste(p$source,p$assumptions)),
+   source=sources,
    uncertainty_cv=NA_real_,active=TRUE)
 }
 
