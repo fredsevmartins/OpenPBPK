@@ -65,7 +65,11 @@ Both models use mrgsolve and support oral dosing, IV bolus, constant-rate IV inf
 - [Worked examples](examples/README.md) and [companion guides](docs/examples/) illustrate the individual analysis steps.
 - [Local verification](docs/installation.md#verify-a-development-checkout) builds the package, runs the scientific tests and 35 examples, reproduces the benchmark, and runs `R CMD check --no-manual`. [Verification evidence](validation/README.md)
 
-GPL-3-or-later. The [physiology source data](inst/physiology/) retain their attribution and upstream terms.
+## License and reuse
+
+OpenPBPK is licensed under [GPL-3.0-or-later](LICENSE). Commercial use, sale and modification are permitted under the GPL. The [reuse guide](docs/licensing.md) covers research outputs, redistribution and proposed restrictions for future components. Those proposals do not apply to this release. The [physiology source data](inst/physiology/) retain their attribution and upstream terms.
+
+## R examples
 
 ### Exploratory Kp, equilibrium Vss and IVIVE
 
