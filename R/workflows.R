@@ -215,12 +215,21 @@ openpbpk_validate <- function(result, tolerance=1e-5) {
    findInterval(d$time,times)
  }
  input <- input*cfg$dose
- states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","DISS","MET","MET_OUT","GI1","GI2","GI3","ELIM_H","ELIM_R","LOSS"),names(d))
+ states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","DISS","MET","MET_OUT","MET2","MET_OUT2","MET3","MET_OUT3","GI1","GI2","GI3","ELIM_H","ELIM_R","LOSS"),names(d))
  err <- max(abs(d$Mass-input))
  k <- result$model$kinetics
  if (!is.null(k$Fmet)) {
    # Parent-equivalent conservation with the metabolite replacing its hepatic share.
-   err <- max(err,abs(d$Mass-k$Fmet*d$ELIM_H+(d$MET+d$MET_OUT)/k$MRatio-input))
+   reconstructed <- d$Mass
+   for (suffix in c("","2","3")) {
+     yield <- k[[paste0("Fmet",suffix)]]
+     if (is.null(yield)) break
+     product <- d[[paste0("MET",suffix)]] + d[[paste0("MET_OUT",suffix)]]
+     residual <- product/k[[paste0("MRatio",suffix)]] - yield*d$ELIM_H
+     err <- max(err,abs(residual))
+     reconstructed <- reconstructed + residual
+   }
+   err <- max(err,abs(reconstructed-input))
  }
  p <- result$model$physiology
  flowerr <- abs(sum(p$flows)-p$cardiac_output)

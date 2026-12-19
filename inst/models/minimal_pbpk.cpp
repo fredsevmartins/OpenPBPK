@@ -16,6 +16,8 @@ CLsec = 0, Freabs = 0,
 Kgas = 0, Ktrans = 0,
 Kdiss = 0, Dcap = 0,
 Fmet = 0, MRatio = 1, Vmet = 1, CLmet = 0,
+Fmet3 = 0, MRatio3 = 1, Vmet3 = 1, CLmet3 = 0,
+Fmet2 = 0, MRatio2 = 1, Vmet2 = 1, CLmet2 = 0,
 CLrenal = 0,
 GFR = 7.499720981237627,
 ka = 1,
@@ -25,7 +27,7 @@ K_liver = 2,
 K_kidney = 2,
 K_rest = 1
 $CMT
-BLOOD LIVER KIDNEY REST DEPOT DISS MET MET_OUT AUC_METABOLITE GI1 GI2 GI3 ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LIVER AUC_KIDNEY AUC_REST
+BLOOD LIVER KIDNEY REST DEPOT DISS MET MET_OUT AUC_METABOLITE MET3 MET_OUT3 AUC_METABOLITE3 MET2 MET_OUT2 AUC_METABOLITE2 GI1 GI2 GI3 ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LIVER AUC_KIDNEY AUC_REST
 $ODE
 double c_blood = BLOOD/V_blood;
 double c_liver = LIVER/V_liver;
@@ -53,6 +55,12 @@ dxdt_DISS = Kdiss>0 ? dissolution-gastric : 0;
 dxdt_MET = Fmet*MRatio*eh - CLmet*MET/Vmet;
 dxdt_MET_OUT = CLmet*MET/Vmet;
 dxdt_AUC_METABOLITE = MET/Vmet;
+dxdt_MET3 = Fmet3*MRatio3*eh - CLmet3*MET3/Vmet3;
+dxdt_MET_OUT3 = CLmet3*MET3/Vmet3;
+dxdt_AUC_METABOLITE3 = MET3/Vmet3;
+dxdt_MET2 = Fmet2*MRatio2*eh - CLmet2*MET2/Vmet2;
+dxdt_MET_OUT2 = CLmet2*MET2/Vmet2;
+dxdt_AUC_METABOLITE2 = MET2/Vmet2;
 dxdt_GI1 = gastric - (ka+Ktrans)*GI1;
 dxdt_GI2 = Ktrans*GI1 - (ka+Ktrans)*GI2;
 dxdt_GI3 = Ktrans*GI2 - (ka+Ktrans)*GI3;
@@ -69,6 +77,8 @@ double C_liver = LIVER/V_liver;
 double C_kidney = KIDNEY/V_kidney;
 double C_rest = REST/V_rest;
 double C_metabolite = MET/Vmet;
+double C_metabolite3 = MET3/Vmet3;
+double C_metabolite2 = MET2/Vmet2;
 double Mass = BLOOD + LIVER + KIDNEY + REST + DEPOT + DISS + GI1 + GI2 + GI3 + ELIM_H + ELIM_R + LOSS;
 $CAPTURE
-C_metabolite C_plasma C_liver C_kidney C_rest Mass
+C_metabolite C_metabolite3 C_metabolite2 C_plasma C_liver C_kidney C_rest Mass

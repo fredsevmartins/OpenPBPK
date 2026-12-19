@@ -52,3 +52,25 @@ for (name in c("whole_body","minimal_pbpk")) {
  openpbpk_write_scenario(multi,file)
  stopifnot(isTRUE(all.equal(multi$data,openpbpk_read_scenario(file)$data,tolerance=1e-6)))
 }
+
+for(name in c("minimal_pbpk","whole_body")) {
+ m <- openpbpk_load_model(name)
+ k <- list(source="Parallel product test",Fmet=.5,MRatio=1,Vmet=10,CLmet=2,
+   Fmet2=.25,MRatio2=2,Vmet2=5,CLmet2=1,Fmet3=.25,MRatio3=.8,Vmet3=6,CLmet3=0)
+ x <- openpbpk_set_kinetics(m,k)
+ for(route in c("iv","oral")) {
+   r <- openpbpk_simulate(x,route=route,n=2,interval=6,end=12)
+   d <- r$data
+   # Products 1 and 2 have equal mass formation and elimination constants.
+   # Product 3 is retained, so its mass is known directly from the hepatic sink.
+   stopifnot(all(openpbpk_validate(r)$passed),
+     max(abs(d$C_metabolite2-2*d$C_metabolite))<1e-6,
+     max(abs(d$C_metabolite3*6-.2*d$ELIM_H))<1e-6,
+     max(abs(d$AUC_METABOLITE2-2*d$AUC_METABOLITE))<1e-6)
+   file <- tempfile()
+   openpbpk_write_scenario(r,file)
+   stopifnot(isTRUE(all.equal(openpbpk_read_scenario(file)$data,d,tolerance=1e-6)))
+ }
+ for (bad in list(within(k,Fmet3<-.3),k[names(k)!="Vmet2"],k[!grepl("2$",names(k))]))
+   stopifnot(inherits(try(openpbpk_set_kinetics(m,bad),silent=TRUE),"try-error"))
+}
