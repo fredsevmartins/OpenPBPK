@@ -93,3 +93,9 @@ These exploratory extensions use user-supplied values and the same effective tis
 * With oral transit the depot empties at Kgas into three serial luminal amounts, distinct from perfused gut tissue. Each loses ka + Ktrans per hour, with Ktrans forwarding material. Hepatic input equals ka × sum(luminal amounts) × fa × fg. Terminal transit and presystemic losses accumulate in LOSS. Thus fa × fg applies to uptake only. The eventual delivered fraction is fa × fg × (1 − (Ktrans/(ka + Ktrans))^3). This model has no dissolution or regional permeability data.
 
 Absent optional pairs retain original kinetics. Extended scenarios use schema 2. Readers continue to accept schema 1. See tests/kinetics.R for exact transit and integrated flux checks.
+
+## Optional gastric solid and one metabolite in 0.6.0
+
+All values are user assumptions unless separately documented. This exploratory gastric model uses a fixed fluid volume and pH. For monoprotic acids let e = pHgas − pKaSol. For bases reverse the sign. Henderson–Hasselbalch gives a dissolved capacity Dcap = Vfluid × S0 × (1 + 10^e) in mg. The empirical dissolution flux is Kdiss × min(nonnegative solid, max(0, Dcap − DISS)). Only dissolved material empties into GI1 at Kgas × DISS. All oral doses enter the solid depot when enabled. There is no solid emptying, precipitation or regional pH gradient. High-dose predictions are particularly sensitive to those assumptions.
+
+A single circulating product forms from the hepatic sink H. MET is actual product mass in mg. Its derivative is Fmet × MRatio × H − CLmet × MET / Vmet. MRatio is product divided by parent molar mass and Fmet is molar yield for one-to-one conversion. MET_OUT accumulates product elimination. The product does not feed back into the parent. The original parent balance includes ELIM_H. An independent check replaces Fmet × ELIM_H with (MET + MET_OUT) / MRatio in parent equivalents. Product and parent masses must not be directly added.

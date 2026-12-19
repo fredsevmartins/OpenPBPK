@@ -215,8 +215,13 @@ openpbpk_validate <- function(result, tolerance=1e-5) {
    findInterval(d$time,times)
  }
  input <- input*cfg$dose
- states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","GI1","GI2","GI3","ELIM_H","ELIM_R","LOSS"),names(d))
+ states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","DISS","MET","MET_OUT","GI1","GI2","GI3","ELIM_H","ELIM_R","LOSS"),names(d))
  err <- max(abs(d$Mass-input))
+ k <- result$model$kinetics
+ if (!is.null(k$Fmet)) {
+   # Parent-equivalent conservation with the metabolite replacing its hepatic share.
+   err <- max(err,abs(d$Mass-k$Fmet*d$ELIM_H+(d$MET+d$MET_OUT)/k$MRatio-input))
+ }
  p <- result$model$physiology
  flowerr <- abs(sum(p$flows)-p$cardiac_output)
  data.frame(check=c("mass_balance_mg","nonnegative_amount_mg","flow_balance_L_h"),

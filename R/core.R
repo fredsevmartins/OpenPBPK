@@ -143,6 +143,7 @@ openpbpk_parameters <- function(model) {
     list(GFR=p$gfr*c$filtration), c[grep("^K_",names(c),value=TRUE)])
  if (!is.null(model$kinetics)) {
    k <- openpbpk_set_kinetics(model,model$kinetics)$kinetics
+   if (!is.null(k$Kdiss)) ans$Dcap <- .capacity(k)
    ans <- c(ans,k[setdiff(names(k),"source")])
  }
  ans[names(ans) %in% names(mrgsolve::param(model$engine))]

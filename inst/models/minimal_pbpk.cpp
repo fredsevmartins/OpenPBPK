@@ -14,6 +14,8 @@ CLint = 10,
 Vmax = 0, Km = 1,
 CLsec = 0, Freabs = 0,
 Kgas = 0, Ktrans = 0,
+Kdiss = 0, Dcap = 0,
+Fmet = 0, MRatio = 1, Vmet = 1, CLmet = 0,
 CLrenal = 0,
 GFR = 7.499720981237627,
 ka = 1,
@@ -23,7 +25,7 @@ K_liver = 2,
 K_kidney = 2,
 K_rest = 1
 $CMT
-BLOOD LIVER KIDNEY REST DEPOT GI1 GI2 GI3 ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LIVER AUC_KIDNEY AUC_REST
+BLOOD LIVER KIDNEY REST DEPOT DISS MET MET_OUT AUC_METABOLITE GI1 GI2 GI3 ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LIVER AUC_KIDNEY AUC_REST
 $ODE
 double c_blood = BLOOD/V_blood;
 double c_liver = LIVER/V_liver;
@@ -35,7 +37,8 @@ double b_rest = c_rest * BP/K_rest;
 double cuh = fu*c_liver/K_liver;
 double eh = CLint*cuh + Vmax*cuh/(Km + fmax(0.0,cuh));
 double er = (fu*(GFR+CLsec)*(1-Freabs) + CLrenal)*c_kidney/K_kidney;
-double gastric = Kgas*DEPOT;
+double dissolution = Kdiss*fmin(fmax(0.0,DEPOT),fmax(0.0,Dcap-DISS));
+double gastric = Kgas*(Kdiss>0 ? DISS : DEPOT);
 double uptake = ka*(Kgas>0 ? GI1+GI2+GI3 : DEPOT);
 double absorb = uptake*fa*fg;
 double f_liver = Q_liver * (c_blood - b_liver);
@@ -45,7 +48,11 @@ dxdt_BLOOD = -f_liver-f_kidney-f_rest;
 dxdt_LIVER = f_liver + absorb - eh;
 dxdt_KIDNEY = f_kidney - er;
 dxdt_REST = f_rest;
-dxdt_DEPOT = Kgas>0 ? -gastric : -uptake;
+dxdt_DEPOT = Kdiss>0 ? -dissolution : (Kgas>0 ? -gastric : -uptake);
+dxdt_DISS = Kdiss>0 ? dissolution-gastric : 0;
+dxdt_MET = Fmet*MRatio*eh - CLmet*MET/Vmet;
+dxdt_MET_OUT = CLmet*MET/Vmet;
+dxdt_AUC_METABOLITE = MET/Vmet;
 dxdt_GI1 = gastric - (ka+Ktrans)*GI1;
 dxdt_GI2 = Ktrans*GI1 - (ka+Ktrans)*GI2;
 dxdt_GI3 = Ktrans*GI2 - (ka+Ktrans)*GI3;
@@ -61,6 +68,7 @@ double C_plasma = BLOOD/V_blood/BP;
 double C_liver = LIVER/V_liver;
 double C_kidney = KIDNEY/V_kidney;
 double C_rest = REST/V_rest;
-double Mass = BLOOD + LIVER + KIDNEY + REST + DEPOT + GI1 + GI2 + GI3 + ELIM_H + ELIM_R + LOSS;
+double C_metabolite = MET/Vmet;
+double Mass = BLOOD + LIVER + KIDNEY + REST + DEPOT + DISS + GI1 + GI2 + GI3 + ELIM_H + ELIM_R + LOSS;
 $CAPTURE
-C_plasma C_liver C_kidney C_rest Mass
+C_metabolite C_plasma C_liver C_kidney C_rest Mass

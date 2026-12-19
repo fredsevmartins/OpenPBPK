@@ -23,3 +23,32 @@ for (name in c("whole_body","minimal_pbpk")) {
  for(bad in list(list(Km=1),list(CLsec=1,Freabs=2),list(Kgas=0,Ktrans=1)))
    stopifnot(inherits(try(openpbpk_set_kinetics(m,c(bad,list(source="test"))),silent=TRUE),"try-error"))
 }
+
+for (name in c("whole_body","minimal_pbpk")) {
+ m <- openpbpk_load_model(name)
+ k <- list(source="Synthetic benchmark",Kgas=1,Ktrans=1,Kdiss=1,S0=1000,Vfluid=1,
+           pHgas=2,pKaSol=3,species="acid",Fmet=.4,MRatio=1.2,Vmet=8,CLmet=2)
+ x <- openpbpk_set_kinetics(m,k)
+ r <- openpbpk_simulate_oral(x,end=12,delta=.002)
+ d <- r$data
+ stopifnot(all(openpbpk_validate(r)$passed),abs(openpbpk_parameters(x)$Dcap-1100)<1e-6,
+   max(abs(d$DEPOT-100*exp(-d$time)))<1e-5,
+   max(abs(d$DISS-100*d$time*exp(-d$time)))<1e-5)
+ # Integrating factor for the independent one-compartment product.
+ formation <- .4*1.2*m$compound$CLint*m$compound$fu*d$C_liver/m$compound$K_liver
+ weighted <- formation*exp(.25*d$time)
+ exact <- c(0,cumsum(diff(d$time)*(head(weighted,-1)+tail(weighted,-1))/2))*exp(-.25*d$time)
+ stopifnot(max(abs(exact-d$MET))<1e-5,max(abs(d$MET-8*d$C_metabolite))<1e-8)
+ # Capacity-limited regime with constant excess solid.
+ k$S0 <- 0.1
+ k$species <- "base"
+ y <- openpbpk_set_kinetics(m,k)
+ limited <- openpbpk_simulate_oral(y,end=2)
+ stopifnot(abs(openpbpk_parameters(y)$Dcap-1.1)<1e-8,
+   max(abs(limited$data$DISS-.55*(1-exp(-2*limited$data$time))))<1e-6)
+ multi <- openpbpk_simulate_oral(y,n=3,interval=4,end=12)
+ stopifnot(all(openpbpk_validate(multi)$passed))
+ file <- tempfile()
+ openpbpk_write_scenario(multi,file)
+ stopifnot(isTRUE(all.equal(multi$data,openpbpk_read_scenario(file)$data,tolerance=1e-6)))
+}
