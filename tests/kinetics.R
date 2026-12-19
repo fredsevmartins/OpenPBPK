@@ -1,3 +1,5 @@
+# mrgsolve launches R CMD SHLIB from a different working directory.
+if (identical(Sys.getenv("R_TESTS"), "startup.Rs")) Sys.unsetenv("R_TESTS")
 library(OpenPBPK)
 for (name in c("whole_body","minimal_pbpk")) {
  m <- openpbpk_load_model(name)
