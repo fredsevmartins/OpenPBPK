@@ -1,3 +1,9 @@
+# Model equations
+
+The first sections describe the default parent model. [Optional pathways](extended-kinetics.md) change the corresponding fluxes as described below.
+
+## Baseline circulation and clearance
+
 Amounts A are in mg, time in h, volumes V in L, blood flows Q in L/h.
 Blood-to-plasma ratio BP is dimensionless; tissue-to-plasma Kp is dimensionless.
 Tissue concentration Ct = At/Vt (mg/L); exiting blood concentration Cvt = Ct BP/Kpt.
@@ -11,8 +17,7 @@ Hepatic removal H = fu CLint Cliver/Kpliver (mg/h).
 Renal removal R = (fu GFR + CLrenal) Ckidney/Kpkidney (mg/h).
 CLint is unbound intrinsic clearance (L/h); CLrenal is an additional
 plasma-referenced intrinsic renal clearance (L/h), not measured systemic clearance.
-Filtration-only elimination is a simplified model with rapid equilibration;
-no secretion, reabsorption, transporter kinetics or urine compartments are modeled.
+The baseline assumes rapid equilibration. Optional tubular handling adds secretion and reabsorption without explicit tubular compartments.
 The filtration switch multiplies reference GFR. Kidney perfusion limits removal.
 
 Whole-body routing:
@@ -51,16 +56,17 @@ Initial amounts are zero before the first event. ELIM_H, ELIM_R and LOSS
 accumulate irreversible removal. Total amount including depot and sinks equals
 cumulative administered amount, including partially delivered infusions.
 
-At steady state, hepatic blood clearance is Qh fu CLint/(Qh BP + fu CLint),
+For the baseline linear model at steady state, hepatic blood clearance is Qh fu CLint/(Qh BP + fu CLint),
 and hepatic extraction is fu CLint/(Qh BP + fu CLint). The dynamic liver ODE
 already produces this well-stirred limit: do not apply well-stirred clearance
 again to the liver tissue concentration. The analogous renal limit is
 Qk (fu GFR + CLrenal)/(Qk BP + fu GFR + CLrenal).
 
 Assumptions: linear, instantaneous binding, constant physiology, perfusion-limited
-distribution, fixed user-supplied partition coefficients, no metabolites.
-logP, pKa, molecular weight and solubility are metadata only. No partition or
-solubility prediction algorithm is implied. Blood arterial fraction 0.25 is an
+distribution and fixed partition coefficients during a run. Metabolites are optional.
+Changing compound metadata alone leaves the ODE parameters unchanged. Use
+`openpbpk_predict_kp()` and explicitly apply the chosen coefficients before
+simulation. Gastric dissolution uses its own S0 and pKaSol inputs. Blood arterial fraction 0.25 is an
 explicit illustrative assumption, not a sourced physiological constant.
 Blood volumes are separate transport pools; source tissue volumes are effective
 volumes as tabulated, without an additional vascular correction. These are not
@@ -79,7 +85,7 @@ References:
   Journal of Statistical Software 79(4). doi:10.18637/jss.v079.i04.
 - Schmitt W (2008). General approach for the calculation of tissue to plasma
   partition coefficients. Toxicology in Vitro 22:457-467. doi:10.1016/j.tiv.2007.09.010.
-  Composition data are provided for inspection; this algorithm is not implemented.
+  See the [Schmitt implementation assumptions and composition sources](../inst/physiology/README.md).
 - Wilkinson GR, Shand DG (1975). A physiological approach to hepatic drug clearance.
   Clinical Pharmacology and Therapeutics 18:377-390. doi:10.1002/cpt1975184377.
 
@@ -91,7 +97,7 @@ These exploratory extensions use user-supplied values and the same effective tis
 
 * For liver unbound plasma-equivalent concentration U = fu × C_liver / K_liver, the hepatic sink is CLint × U + Vmax × U / (Km + U). Vmax is whole-liver mg/h and Km is unbound mg/L. For numerical undershoot the denominator uses max(U, 0). CLint represents a parallel pathway. Set it to zero for exclusive Michaelis–Menten metabolism.
 * For kidney unbound plasma-equivalent concentration W = fu × C_kidney / K_kidney, urine receives W × (GFR × filtration + CLsec) × (1 − Freabs) + CLrenal × C_kidney / K_kidney. CLsec is linear unbound secretion in L/h. Freabs is a constant fraction. Keep independent net CLrenal at zero if the same process is already represented. The model omits explicit tubular compartments and pH effects.
-* With oral transit the depot empties at Kgas into three serial luminal amounts, distinct from perfused gut tissue. Each loses ka + Ktrans per hour, with Ktrans forwarding material. Hepatic input equals ka × sum(luminal amounts) × fa × fg. Terminal transit and presystemic losses accumulate in LOSS. Thus fa × fg applies to uptake only. The eventual delivered fraction is fa × fg × (1 − (Ktrans/(ka + Ktrans))^3). This model has no dissolution or regional permeability data.
+* With oral transit the depot empties at Kgas into three serial luminal amounts, distinct from perfused gut tissue. Each loses ka + Ktrans per hour, with Ktrans forwarding material. Hepatic input equals ka × sum(luminal amounts) × fa × fg. Terminal transit and presystemic losses accumulate in LOSS. Thus fa × fg applies to uptake only. The eventual delivered fraction is fa × fg × (1 − (Ktrans/(ka + Ktrans))^3). This fraction assumes complete gastric transfer. Optional dissolution changes the timing of transfer. Regional permeability is outside the model.
 
 Absent optional pairs retain original kinetics. Extended scenarios use schema 2. Readers continue to accept schema 1. See tests/kinetics.R for exact transit and integrated flux checks.
 

@@ -72,6 +72,21 @@ shows that the model accounts for mass and flow and keeps amounts
 nonnegative within tolerance. Evidence about how well predictions match
 observations is assessed separately in the benchmark.
 
+## Optional states in R
+
+Inspect `result$data` for these columns. The CLI plasma export contains only a subset of the R result. Interpret optional states only for enabled pathways.
+
+| Columns | Units | Meaning |
+| --- | --- | --- |
+| `DEPOT`, `DISS` | mg | With gastric dissolution, solid and dissolved parent in the stomach |
+| `GI1`, `GI2`, `GI3` | mg | Luminal amounts in the three serial segments, separate from perfused gut tissue |
+| `ELIM_H`, `ELIM_R`, `LOSS` | mg | Cumulative hepatic removal, renal removal and other losses of parent |
+| `MET`, `MET_OUT` | mg of product | Retained and cumulatively cleared product mass |
+| `C_metabolite` | mg/L | Circulating product concentration |
+| `AUC_METABOLITE` | mg·h/L | Cumulative product exposure integrated by the solver |
+
+For products 2 and 3 append the digit to each product column, for example `MET_OUT2` and `AUC_METABOLITE3`. Use [windowed metrics and product checks](extended-kinetics.md) to compare exposures. Adding product masses to the parent balance would count hepatic removal twice.
+
 ## Benchmark fit metrics
 
 `RMSE_mg_L` measures typical error magnitude with greater weight on large
@@ -83,6 +98,8 @@ same study as the calibration subjects.
 [Theophylline provenance and assumptions](../inst/benchmarks/theophylline/README.md)
 
 ## scenario.json
+
+Schema 1 covers runs without optional kinetics. Schema 2 also requires the `kinetics` list and its source. OpenPBPK 0.7.0 reads both.
 
 The versioned JSON records the effective model, compound, physiology and
 parameter provenance. It also records the dosing and sampling configuration,

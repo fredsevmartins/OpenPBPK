@@ -5,6 +5,8 @@
 Use the CLI to generate files you can inspect and share. Use the R API when
 you need to incorporate a run into an analysis script or notebook.
 
+For a complete R example with gastric dissolution, three circulating products and JSON replay, follow [Simulate parallel hepatic metabolites](extended-kinetics.md).
+
 ![Workflow map. Theophylline leads to a comparison of observed and predicted concentrations. An illustrative simulation produces checks and a JSON file that can be replayed or compared with a second JSON over a shared window.](figures/workflow-map.png)
 
 **Choose a starting point.** Run theophylline to see a comparison with

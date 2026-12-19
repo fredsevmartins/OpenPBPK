@@ -2,6 +2,13 @@
 
 [README](../README.md) · [Workflows](workflows.md) · [Worked examples](../examples/README.md) · [R API](api.md)
 
+## Choose how to supply parameters
+
+1. Set adult weight and global flow and filtration factors. Apply [absolute organ edits](../README.md#adult-organ-scenarios) next. Liver volume affects IVIVE, and tissue volumes affect equilibrium Vss.
+2. Set the unbound plasma fraction `fu` and blood-to-plasma ratio `BP`. For [Kp prediction](../README.md#exploratory-kp-equilibrium-vss-and-ivive), supply logP and ionization (`neutral`, `acid` or `base`). Supply pKa for a monoprotic acid or base only. Choose one method and apply its tissue-to-plasma ratios. Repeat prediction if you change the underlying inputs.
+3. For hepatic IVIVE, pair microsomal activity (µL/min/mg protein) with mg protein/g liver, or hepatocyte activity (µL/min per million cells) with millions of cells/g liver. Supply the incubation unbound fraction `fu_inc` once. Use 1 if activity is already corrected. The result is unbound intrinsic clearance in L/h.
+4. Add [optional kinetic pathways](extended-kinetics.md#choose-the-pathways) together. Record the origin of inputs and identify synthetic assumptions. Check for overlap with linear clearance before simulating.
+
 ## Identify the compound
 
 | Example | Compound and source |

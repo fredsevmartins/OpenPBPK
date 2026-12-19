@@ -6,6 +6,25 @@ Open-source physiologically based pharmacokinetic (PBPK) simulation in R for exp
 
 ![OpenPBPK workflow. Define the compound, physiology, and dose, then simulate with mrgsolve. Verify and export profiles, metrics, and scenario.json for replay or exposure comparison.](docs/figures/openpbpk-workflow.png)
 
+## What changed in 0.7.0
+
+Both adult models can now track **up to three metabolites formed in parallel** from hepatic elimination of the parent compound. Each product has its own molar yield, molar mass ratio, volume, clearance, concentration curve and integrated AUC. Existing single-product inputs still work.
+
+[Run the three-metabolite example](docs/extended-kinetics.md) · [See changes from 0.3.0 through 0.7.0](CHANGELOG.md)
+
+| Research question | R functions | Guide |
+| --- | --- | --- |
+| How do four partition methods affect tissue Kp and equilibrium Vss? | `openpbpk_predict_kp()`, `openpbpk_vss()` | [Partition and IVIVE example](#exploratory-kp-equilibrium-vss-and-ivive) |
+| How do I scale in vitro activity to unbound hepatic CLint? | `openpbpk_ivive()` | [Assumptions and sources](inst/physiology/README.md) |
+| How do I change individual organs while conserving flow and volume? | `openpbpk_set_organs()` | [Adult organ scenarios](#adult-organ-scenarios) |
+| How do I add saturable metabolism, tubular handling, transit or dissolution? | `openpbpk_set_kinetics()` | [Pathway inputs and units](docs/extended-kinetics.md#choose-the-pathways) |
+
+### Using OpenPBPK in ChatGPT
+
+OpenPBPK-GPT is a separate MCP application that runs this R package. It provides an interactive editor, plots, paired comparisons and downloads. Access to the plugin is managed separately. Use synthetic data and omit identifying or confidential information.
+
+In a chat with the plugin connected, try “Simulate one oral 100 mg dose of a fictional compound using illustrative whole-body defaults. Show plasma exposure over 24 hours. Compare with 50 mg while keeping all other settings fixed.” Use the downloaded `scenario.json` for [replay in R](docs/workflows.md#replay-a-scenario). The app uses `request.json` to repeat the full application request.
+
 ## Quick start
 
 From a checkout with R and a [working C++ toolchain](docs/installation.md#requirements), install OpenPBPK and run the included observed-data benchmark.
@@ -53,6 +72,7 @@ GPL-3-or-later. The [physiology source data](inst/physiology/) retain their attr
 See [sources and assumptions](inst/physiology/README.md). Example with illustrative inputs only.
 
 ~~~r
+library(OpenPBPK)
 m <- openpbpk_load_model("whole_body")
 p <- openpbpk_predict_kp(m, "base", logP=2, pKa=8)
 print(p$kp)
@@ -69,6 +89,7 @@ openpbpk_vss(m)
 Apply weight and global flow scaling first, then set absolute effective volumes (L) and systemic flows (L/h). Example with illustrative assumptions only.
 
 ~~~r
+library(OpenPBPK)
 m <- openpbpk_load_model("whole_body")
 m <- openpbpk_set_organs(m, volumes_L=c(liver=1.9, kidney=0.32),
    flows_L_h=c(hepatic_artery=20, gut=68), source="Exploratory hypothesis")
