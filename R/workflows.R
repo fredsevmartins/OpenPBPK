@@ -233,14 +233,14 @@ openpbpk_report <- function(result, file="openpbpk-report.Rmd", format=c("source
  payload <- paste0(tools::file_path_sans_ext(basename(file)),".rds")
  saveRDS(result,file.path(dirname(file),payload))
  jsonlite::write_json(list(model=result$model$name, dosing=result$dosing, solver=result$solver,
-   physiology=result$model$physiology, compound=result$model$compound,
+   physiology=result$model$physiology, compound=result$model$compound, kinetics=result$model$kinetics,
    parameter_provenance=openpbpk_provenance(result$model), variables=result$variables, versions=result$versions),
    file.path(dirname(file),paste0(tools::file_path_sans_ext(basename(file)),".json")),
    pretty=TRUE,auto_unbox=TRUE,na="null")
  equations <- readLines(system.file("templates","equations.md",package="OpenPBPK"),warn=FALSE)
  lines <- c("---","title: 'OpenPBPK scientific report'",paste0("output: ",if(format=="pdf") "pdf_document" else "html_document"),"---","",
   "```{r setup, include=FALSE}","library(OpenPBPK)",paste0("result <- readRDS(",deparse(payload),")"),"```","",
-  "## Model and assumptions","```{r}","result$model$name","result$model$physiology","result$model$compound","openpbpk_provenance(result$model)","```",
+  "## Model and assumptions","```{r}","result$model$name","result$model$physiology","result$model$compound","result$model$kinetics","openpbpk_provenance(result$model)","```",
   "## Equations",equations,"## Dosing and numerical methods","```{r}","result$dosing","result$solver","result$versions","```",
   "## Results","```{r}","head(result$data)","openpbpk_plot(result)","```",
   "## Numerical verification","```{r}","openpbpk_validate(result)","```",

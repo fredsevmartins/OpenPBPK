@@ -7,11 +7,11 @@ For an ordinary perfusion-limited tissue:
 
     dAt/dt = Qt (Ca - Ct BP/Kpt)
 
-Hepatic removal H = fu CLint Cliver/Kpliver (mg/h).
-Renal removal R = (fu GFR + CLrenal) Ckidney/Kpkidney (mg/h).
+Base hepatic removal H = fu CLint Cliver/Kpliver (mg/h).
+Base renal removal R = (fu GFR + CLrenal) Ckidney/Kpkidney (mg/h).
 CLint is unbound intrinsic clearance (L/h); CLrenal is an additional
 plasma-referenced intrinsic renal clearance (L/h), not measured systemic clearance.
-Filtration-only elimination is a simplified model with rapid equilibration;
+The default filtration-only elimination is a simplified model with rapid equilibration;
 no secretion, reabsorption, transporter kinetics or urine compartments are modeled.
 The filtration switch multiplies reference GFR. Kidney perfusion limits removal.
 
@@ -42,7 +42,7 @@ input. The rest volume aggregates all nonhepatic/nonrenal source tissues.
     dAkidney/dt = Qkidney (Cb - Cvkidney) - R
     dArest/dt = Qrest (Cb - Cvrest)
 
-Oral depot: dD/dt = -ka D; absorption = ka D fa fg into liver.
+Default oral depot: dD/dt = -ka D; absorption = ka D fa fg into liver.
 Presystemic loss = ka D (1-fa fg). Hepatic first-pass removal is emergent,
 not applied twice. All absorbed dose reaches portal liver after gut-wall survival;
 the gut tissue compartment represents perfused gut tissue, not lumen contents.
@@ -51,7 +51,7 @@ Initial amounts are zero before the first event. ELIM_H, ELIM_R and LOSS
 accumulate irreversible removal. Total amount including depot and sinks equals
 cumulative administered amount, including partially delivered infusions.
 
-At steady state, hepatic blood clearance is Qh fu CLint/(Qh BP + fu CLint),
+For the linear base model at steady state, hepatic blood clearance is Qh fu CLint/(Qh BP + fu CLint),
 and hepatic extraction is fu CLint/(Qh BP + fu CLint). The dynamic liver ODE
 already produces this well-stirred limit: do not apply well-stirred clearance
 again to the liver tissue concentration. The analogous renal limit is
@@ -79,8 +79,17 @@ References:
   Journal of Statistical Software 79(4). doi:10.18637/jss.v079.i04.
 - Schmitt W (2008). General approach for the calculation of tissue to plasma
   partition coefficients. Toxicology in Vitro 22:457-467. doi:10.1016/j.tiv.2007.09.010.
-  Composition data are provided for inspection; this algorithm is not implemented.
+  The optional distribution predictor provides an exploratory implementation.
 - Wilkinson GR, Shand DG (1975). A physiological approach to hepatic drug clearance.
   Clinical Pharmacology and Therapeutics 18:377-390. doi:10.1002/cpt1975184377.
 
 Version 0.2 auxiliary states: for every exposed concentration C, dAUC_C/dt = C. Units are mg*h/L. These states are not drug amounts and are never included in Mass or administered-dose accounting. Their integrals use the same adaptive solver as the PBPK equations. Output-grid NCA provides an independent sampled-exposure diagnostic.
+## Optional pathways in 0.5.0
+
+These exploratory extensions use user-supplied values and the same effective tissue volumes as the base model. They are mathematical assumptions, without compound-specific validation. Concentrations are in mg/L, amounts in mg and time in hours.
+
+* For liver unbound plasma-equivalent concentration U = fu × C_liver / K_liver, the hepatic sink is CLint × U + Vmax × U / (Km + U). Vmax is whole-liver mg/h and Km is unbound mg/L. For numerical undershoot the denominator uses max(U, 0). CLint represents a parallel pathway. Set it to zero for exclusive Michaelis–Menten metabolism.
+* For kidney unbound plasma-equivalent concentration W = fu × C_kidney / K_kidney, urine receives W × (GFR × filtration + CLsec) × (1 − Freabs) + CLrenal × C_kidney / K_kidney. CLsec is linear unbound secretion in L/h. Freabs is a constant fraction. Keep independent net CLrenal at zero if the same process is already represented. The model omits explicit tubular compartments and pH effects.
+* With oral transit the depot empties at Kgas into three serial luminal amounts, distinct from perfused gut tissue. Each loses ka + Ktrans per hour, with Ktrans forwarding material. Hepatic input equals ka × sum(luminal amounts) × fa × fg. Terminal transit and presystemic losses accumulate in LOSS. Thus fa × fg applies to uptake only. The eventual delivered fraction is fa × fg × (1 − (Ktrans/(ka + Ktrans))^3). This model has no dissolution or regional permeability data.
+
+Absent optional pairs retain original kinetics. Extended scenarios use schema 2. Readers continue to accept schema 1. See tests/kinetics.R for exact transit and integrated flux checks.

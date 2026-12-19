@@ -39,6 +39,8 @@ openpbpk_write_scenario <- function(result, file, window=result$exposure_window)
 #' @export
 openpbpk_read_scenario <- function(file) {
  x <- jsonlite::read_json(file, simplifyVector=TRUE)
+ if (is.numeric(x$schema_version) && length(x$schema_version)==1 && isTRUE(x$schema_version==2) && is.null(x$kinetics))
+   stop("Unsupported scenario schema_version 2 without kinetics")
  .scenario_fields(x, c("schema_version","units","versions","model","compound","parameter_provenance",
                        "physiology","dosing","solver","window_h",if (identical(x$schema_version,2L) || identical(x$schema_version,2)) "kinetics"), "Scenario")
  if (!is.numeric(x$schema_version) || length(x$schema_version)!=1 || !x$schema_version %in% 1:2)
