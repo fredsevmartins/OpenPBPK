@@ -215,7 +215,7 @@ openpbpk_validate <- function(result, tolerance=1e-5) {
    findInterval(d$time,times)
  }
  input <- input*cfg$dose
- states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","ELIM_H","ELIM_R","LOSS"),names(d))
+ states <- intersect(c("BLOOD","ART","VEN","LUNG","LIVER","KIDNEY","MUSCLE","ADIPOSE","BRAIN","GUT","REST","DEPOT","GI1","GI2","GI3","ELIM_H","ELIM_R","LOSS"),names(d))
  err <- max(abs(d$Mass-input))
  p <- result$model$physiology
  flowerr <- abs(sum(p$flows)-p$cardiac_output)

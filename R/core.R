@@ -141,6 +141,10 @@ openpbpk_parameters <- function(model) {
  ans <- c(setNames(as.list(v),paste0("V_",names(v))),setNames(as.list(q),paste0("Q_",names(q))),
     c[c("fu","BP","CLint","CLrenal","ka","fa","fg")],
     list(GFR=p$gfr*c$filtration), c[grep("^K_",names(c),value=TRUE)])
+ if (!is.null(model$kinetics)) {
+   k <- openpbpk_set_kinetics(model,model$kinetics)$kinetics
+   ans <- c(ans,k[setdiff(names(k),"source")])
+ }
  ans[names(ans) %in% names(mrgsolve::param(model$engine))]
 }
 
@@ -158,6 +162,7 @@ openpbpk_parameters <- function(model) {
 openpbpk_simulate <- function(model, dose=100, route=c("iv","oral"), end=48,
  delta=0.1, interval=24, n=1L, infusion=0, rtol=1e-8, atol=1e-10, times=NULL, dense=TRUE) {
  route <- match.arg(route)
+ if(route=="iv" && !is.null(model$kinetics$Kgas)) stop("GI transit requires oral dosing")
  for (nm in c("dose","infusion")) .scalar(get(nm),nm)
  for (nm in c("end","delta","interval","rtol","atol")) .scalar(get(nm),nm,strict=TRUE)
  .scalar(n,"n",1); if (n!=as.integer(n)) stop("n must be an integer")

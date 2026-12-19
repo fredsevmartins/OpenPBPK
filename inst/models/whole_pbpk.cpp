@@ -22,6 +22,9 @@ Q_rest = 71.99151331069925,
 fu = 0.1,
 BP = 1,
 CLint = 10,
+Vmax = 0, Km = 1,
+CLsec = 0, Freabs = 0,
+Kgas = 0, Ktrans = 0,
 CLrenal = 0,
 GFR = 7.499720981237627,
 ka = 1,
@@ -36,7 +39,7 @@ K_brain = 1,
 K_gut = 1,
 K_rest = 1
 $CMT
-ART VEN LUNG LIVER KIDNEY MUSCLE ADIPOSE BRAIN GUT REST DEPOT ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LUNG AUC_LIVER AUC_KIDNEY AUC_MUSCLE AUC_ADIPOSE AUC_BRAIN AUC_GUT AUC_REST
+ART VEN LUNG LIVER KIDNEY MUSCLE ADIPOSE BRAIN GUT REST DEPOT GI1 GI2 GI3 ELIM_H ELIM_R LOSS AUC_PLASMA AUC_LUNG AUC_LIVER AUC_KIDNEY AUC_MUSCLE AUC_ADIPOSE AUC_BRAIN AUC_GUT AUC_REST
 $ODE
 double c_art = ART/V_art;
 double c_ven = VEN/V_ven;
@@ -56,9 +59,12 @@ double b_adipose = c_adipose * BP/K_adipose;
 double b_brain = c_brain * BP/K_brain;
 double b_gut = c_gut * BP/K_gut;
 double b_rest = c_rest * BP/K_rest;
-double eh = fu * CLint * c_liver/K_liver;
-double er = (fu * GFR + CLrenal) * c_kidney/K_kidney;
-double absorb = ka*DEPOT*fa*fg;
+double cuh = fu*c_liver/K_liver;
+double eh = CLint*cuh + Vmax*cuh/(Km + fmax(0.0,cuh));
+double er = (fu*(GFR+CLsec)*(1-Freabs) + CLrenal)*c_kidney/K_kidney;
+double gastric = Kgas*DEPOT;
+double uptake = ka*(Kgas>0 ? GI1+GI2+GI3 : DEPOT);
+double absorb = uptake*fa*fg;
 dxdt_VEN = Q_hepatic_artery*b_liver + Q_gut*b_liver + Q_kidney*b_kidney + Q_muscle*b_muscle + Q_adipose*b_adipose + Q_brain*b_brain + Q_rest*b_rest - Q_CO*c_ven;
 dxdt_LUNG = Q_CO*(c_ven-b_lung);
 dxdt_ART = Q_CO*(b_lung-c_art);
@@ -69,10 +75,13 @@ dxdt_ADIPOSE = Q_adipose*(c_art-b_adipose);
 dxdt_BRAIN = Q_brain*(c_art-b_brain);
 dxdt_GUT = Q_gut*(c_art-b_gut);
 dxdt_REST = Q_rest*(c_art-b_rest);
-dxdt_DEPOT = -ka*DEPOT;
+dxdt_DEPOT = Kgas>0 ? -gastric : -uptake;
+dxdt_GI1 = gastric - (ka+Ktrans)*GI1;
+dxdt_GI2 = Ktrans*GI1 - (ka+Ktrans)*GI2;
+dxdt_GI3 = Ktrans*GI2 - (ka+Ktrans)*GI3;
 dxdt_ELIM_H = eh;
 dxdt_ELIM_R = er;
-dxdt_LOSS = ka*DEPOT*(1-fa*fg);
+dxdt_LOSS = uptake*(1-fa*fg) + Ktrans*GI3;
 dxdt_AUC_PLASMA = VEN/V_ven/BP;
 dxdt_AUC_LUNG = LUNG/V_lung;
 dxdt_AUC_LIVER = LIVER/V_liver;
@@ -92,6 +101,6 @@ double C_adipose = ADIPOSE/V_adipose;
 double C_brain = BRAIN/V_brain;
 double C_gut = GUT/V_gut;
 double C_rest = REST/V_rest;
-double Mass = ART + VEN + LUNG + LIVER + KIDNEY + MUSCLE + ADIPOSE + BRAIN + GUT + REST + DEPOT + ELIM_H + ELIM_R + LOSS;
+double Mass = ART + VEN + LUNG + LIVER + KIDNEY + MUSCLE + ADIPOSE + BRAIN + GUT + REST + DEPOT + GI1 + GI2 + GI3 + ELIM_H + ELIM_R + LOSS;
 $CAPTURE
 C_plasma C_lung C_liver C_kidney C_muscle C_adipose C_brain C_gut C_rest Mass

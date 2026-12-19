@@ -21,6 +21,10 @@ openpbpk_write_scenario <- function(result, file, window=result$exposure_window)
                  model=result$model$name, compound=result$model$compound,
                  parameter_provenance=provenance, physiology=physiology,
                  dosing=dosing, solver=result$solver, window_h=window)
+ if (!is.null(result$model$kinetics)) {
+   payload$schema_version <- 2L
+   payload$kinetics <- result$model$kinetics
+ }
  jsonlite::write_json(payload,file,pretty=TRUE,auto_unbox=TRUE,na="null",null="null",digits=17)
  invisible(file)
 }
@@ -36,8 +40,8 @@ openpbpk_write_scenario <- function(result, file, window=result$exposure_window)
 openpbpk_read_scenario <- function(file) {
  x <- jsonlite::read_json(file, simplifyVector=TRUE)
  .scenario_fields(x, c("schema_version","units","versions","model","compound","parameter_provenance",
-                       "physiology","dosing","solver","window_h"), "Scenario")
- if (!identical(x$schema_version,1L) && !identical(x$schema_version,1))
+                       "physiology","dosing","solver","window_h",if (identical(x$schema_version,2L) || identical(x$schema_version,2)) "kinetics"), "Scenario")
+ if (!is.numeric(x$schema_version) || length(x$schema_version)!=1 || !x$schema_version %in% 1:2)
    stop("Unsupported scenario schema_version")
  units <- list(time="h",amount="mg",concentration="mg/L",exposure="mg*h/L")
  if (!identical(x$units[names(units)], units)) stop("Scenario units must be h, mg, mg/L and mg*h/L")
@@ -54,6 +58,7 @@ openpbpk_read_scenario <- function(file) {
  if (!is.null(x$window_h)) .check_window(x$window_h,c(0,x$dosing$end))
 
  model <- openpbpk_load_model(x$model)
+ if (x$schema_version==2) model <- openpbpk_set_kinetics(model,x$kinetics)
  .scenario_fields(x$compound,names(model$compound),"compound")
  if (is.null(x$compound$solubility)) x$compound$solubility <- NA_real_
  for (field in c("name","provenance")) {

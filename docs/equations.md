@@ -84,3 +84,13 @@ References:
   Clinical Pharmacology and Therapeutics 18:377-390. doi:10.1002/cpt1975184377.
 
 Version 0.2 auxiliary states: for every exposed concentration C, dAUC_C/dt = C. Units are mg*h/L. These states are not drug amounts and are never included in Mass or administered-dose accounting. Their integrals use the same adaptive solver as the PBPK equations. Output-grid NCA provides an independent sampled-exposure diagnostic.
+
+## Optional pathways in 0.5.0
+
+These exploratory extensions use user-supplied values and the same effective tissue volumes as the base model. They are mathematical assumptions, without compound-specific validation. Concentrations are in mg/L, amounts in mg and time in hours.
+
+* For liver unbound plasma-equivalent concentration U = fu × C_liver / K_liver, the hepatic sink is CLint × U + Vmax × U / (Km + U). Vmax is whole-liver mg/h and Km is unbound mg/L. For numerical undershoot the denominator uses max(U, 0). CLint represents a parallel pathway. Set it to zero for exclusive Michaelis–Menten metabolism.
+* For kidney unbound plasma-equivalent concentration W = fu × C_kidney / K_kidney, urine receives W × (GFR × filtration + CLsec) × (1 − Freabs) + CLrenal × C_kidney / K_kidney. CLsec is linear unbound secretion in L/h. Freabs is a constant fraction. Keep independent net CLrenal at zero if the same process is already represented. The model omits explicit tubular compartments and pH effects.
+* With oral transit the depot empties at Kgas into three serial luminal amounts, distinct from perfused gut tissue. Each loses ka + Ktrans per hour, with Ktrans forwarding material. Hepatic input equals ka × sum(luminal amounts) × fa × fg. Terminal transit and presystemic losses accumulate in LOSS. Thus fa × fg applies to uptake only. The eventual delivered fraction is fa × fg × (1 − (Ktrans/(ka + Ktrans))^3). This model has no dissolution or regional permeability data.
+
+Absent optional pairs retain original kinetics. Extended scenarios use schema 2. Readers continue to accept schema 1. See tests/kinetics.R for exact transit and integrated flux checks.
