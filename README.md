@@ -47,3 +47,19 @@ Both models use mrgsolve and support oral dosing, IV bolus, constant-rate IV inf
 - [Local verification](docs/installation.md#verify-a-development-checkout) builds the package, runs the scientific tests and 35 examples, reproduces the benchmark, and runs `R CMD check --no-manual`. [Verification evidence](validation/README.md)
 
 GPL-3-or-later. The [physiology source data](inst/physiology/) retain their attribution and upstream terms.
+
+### Exploratory Kp, equilibrium Vss and IVIVE
+
+See [sources and assumptions](inst/physiology/README.md). Example with illustrative inputs only.
+
+~~~r
+m <- openpbpk_load_model("whole_body")
+p <- openpbpk_predict_kp(m, "base", logP=2, pKa=8)
+print(p$kp)
+print(p$Vss_L)
+s <- openpbpk_ivive(m, "microsomes", activity=10, scale=40, fu_inc=0.5)
+k <- setNames(as.list(p$kp$rodgers), paste0("K_",p$kp$tissue))
+m <- do.call(openpbpk_set_compound, c(list(model=m, CLint=s$CLint_L_h,
+    classification="estimated", provenance="Illustrative Rodgers-Rowland and microsomes"), k))
+openpbpk_vss(m)
+~~~
