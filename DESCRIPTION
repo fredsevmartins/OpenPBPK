@@ -1,14 +1,16 @@
 Package: OpenPBPK
 Type: Package
 Title: Reproducible Physiologically Based Pharmacokinetic Simulation
-Version: 0.7.0
+Version: 0.7.0.9000
 Authors@R: c(person("Frederico", "Martins", role=c("aut", "cre"),
     email="45317633+fredsevmartins@users.noreply.github.com"),
     person("OpenPBPK", "Contributors", role="ctb"))
 Description: Amount-based perfusion-limited pharmacokinetic models powered by
     mrgsolve. Includes sourced adult physiology, explicit blood and plasma
     conventions, reproducible simulation workflows and numerical verification.
-License: GPL (>= 3) + file LICENSE
+License: file LICENSE
+License_is_FOSS: no
+License_restricts_use: yes
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: mrgsolve (>= 1.6.0), ggplot2, jsonlite, stats, utils

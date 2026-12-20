@@ -1,6 +1,6 @@
 # OpenPBPK
 
-Open-source physiologically based pharmacokinetic (PBPK) simulation in R for exploratory research and teaching. Run an adult dosing scenario, review exposure and numerical checks, and share the inputs needed to reproduce the analysis.
+Physiologically based pharmacokinetic (PBPK) simulation in R for exploratory research and teaching. Run an adult dosing scenario, review exposure and numerical checks, and share the inputs needed to reproduce the analysis.
 
 [Install OpenPBPK](docs/installation.md) · [Follow a workflow](docs/workflows.md) · [Read the outputs](docs/outputs.md) · [R API](docs/api.md)
 
@@ -67,7 +67,7 @@ Both models use mrgsolve and support oral dosing, IV bolus, constant-rate IV inf
 
 ## License and reuse
 
-OpenPBPK is licensed under [GPL-3.0-or-later](LICENSE). Commercial use, sale and modification are permitted under the GPL. The [reuse guide](docs/licensing.md) covers research outputs, redistribution and proposed restrictions for future components. Those proposals do not apply to this release. The [physiology source data](inst/physiology/) retain their attribution and upstream terms.
+Starting with development version 0.7.0.9000, the [OpenPBPK Proprietary Non-Commercial Research and Education License](LICENSE) permits study, noncommercial teaching and independent noncommercial research with the unmodified software. Commercial use, sale, modification, redistribution and third-party hosting of covered material require written permission under these terms. Existing GPL rights and third-party licenses remain intact. See the [reuse guide](docs/licensing.md) for the version boundary and exceptions.
 
 ## R examples
 

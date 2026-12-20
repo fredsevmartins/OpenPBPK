@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0.9000 (development)
+
+- Introduced the [noncommercial license](LICENSE) for eligible original material. Prior GPL grants and upstream licenses remain intact. No model or numerical changes.
+
 ## 0.7.0
 
 - Added a second and third parallel hepatic product to both adult structures. Products share the parent hepatic sink and have separate concentration, AUC and elimination states.

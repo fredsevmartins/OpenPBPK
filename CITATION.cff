@@ -5,6 +5,6 @@ authors:
   - family-names: "Martins"
     given-names: "Frederico"
   - family-names: "OpenPBPK Contributors"
-version: 0.7.0
-license: GPL-3.0-or-later
+version: "0.7.0.9000"
+license-url: "https://github.com/fredsevmartins/OpenPBPK/blob/main/LICENSE"
 repository-code: "https://github.com/fredsevmartins/OpenPBPK"
